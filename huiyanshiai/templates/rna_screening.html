@@ -1,0 +1,1348 @@
+{% extends "base.html" %}
+
+{% block title %}RNA液体活检 - 癌症早期筛查{% endblock %}
+
+{% block content %}
+<!-- 页面头部 - 与主页英雄区域风格一致 -->
+<section class="rna-hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    RNA液体活检<br>
+                    <span style="color: #4cc9f0;">早期筛查 · 无创精准</span>
+                </h1>
+                <p class="hero-subtitle">
+                    通过外周血/尿液检测循环RNA，实现多癌种早期风险评估。<br>
+                    比传统影像检查更早发现，比DNA检测更灵敏，一次抽血筛查多种癌症。
+                </p>
+                <div class="hero-actions">
+                    <a href="#booking" class="btn btn-primary btn-lg">
+                        <i class="fas fa-calendar-check"></i> 立即预约
+                    </a>
+                    <a href="#technology" class="btn btn-outline-white btn-lg">
+                        <i class="fas fa-flask"></i> 技术原理
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="image-container">
+                    <img src="http://gips0.baidu.com/it/u=1539263875,151414171&fm=3066&app=3066&f=JPEG?w=1024&h=1024" 
+                         alt="RNA液体活检">
+                    <div class="image-overlay"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 技术优势卡片 - 与主页核心双引擎风格一致 -->
+<section class="advantages-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">技术优势</h2>
+            <p class="section-subtitle">更早、更准、更全面的癌症早期筛查方案</p>
+        </div>
+        
+        <div class="advantages-grid">
+            <div class="advantage-card">
+                <div class="advantage-icon">
+                    <i class="fas fa-microscope"></i>
+                </div>
+                <h3>更早发现</h3>
+                <p>在癌症Ⅰ-Ⅱ期甚至癌前阶段即可发现异常信号，比传统影像检查提前6-12个月</p>
+            </div>
+            
+            <div class="advantage-card">
+                <div class="advantage-icon">
+                    <i class="fas fa-syringe"></i>
+                </div>
+                <h3>无创便捷</h3>
+                <p>仅需5ml外周血或尿液样本，无辐射、无创伤，适合大规模人群筛查</p>
+            </div>
+            
+            <div class="advantage-card">
+                <div class="advantage-icon">
+                    <i class="fas fa-dna"></i>
+                </div>
+                <h3>RNA层面检测</h3>
+                <p>检测循环RNA（cfRNA/exRNA），更接近基因表达活性，对早期微肿瘤更敏感</p>
+            </div>
+            
+            <div class="advantage-card">
+                <div class="advantage-icon">
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+                <h3>多癌种覆盖</h3>
+                <p>一次检测评估6+种癌症风险，包括肺癌、结直肠癌、乳腺癌、肝癌等</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 适合人群 - 简约卡片式 -->
+<section class="audience-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">适合人群</h2>
+            <p class="section-subtitle">为以下高风险人群提供精准早期筛查</p>
+        </div>
+        
+        <div class="audience-grid">
+            <div class="audience-item">
+                <div class="audience-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <h4>40岁以上中老年人</h4>
+                <p>年龄是癌症最主要的风险因素</p>
+            </div>
+            <div class="audience-item">
+                <div class="audience-icon">
+                    <i class="fas fa-smoking"></i>
+                </div>
+                <h4>长期吸烟者</h4>
+                <p>肺癌风险显著升高</p>
+            </div>
+            <div class="audience-item">
+                <div class="audience-icon">
+                    <i class="fas fa-dna"></i>
+                </div>
+                <h4>有癌症家族史</h4>
+                <p>遗传因素增加患癌风险</p>
+            </div>
+            <div class="audience-item">
+                <div class="audience-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <h4>职业暴露人群</h4>
+                <p>接触致癌物质的工作环境</p>
+            </div>
+            <div class="audience-item">
+                <div class="audience-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <h4>不良生活习惯者</h4>
+                <p>高脂饮食、缺乏运动、熬夜等</p>
+            </div>
+            <div class="audience-item">
+                <div class="audience-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h4>慢性病患者</h4>
+                <p>慢性炎症、肝炎、胃炎等病史</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== 检测流程 - 重新设计 ========== -->
+<section class="process-modern-section" id="technology">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">检测流程</h2>
+            <p class="section-subtitle">从采样到报告，全程专业透明</p>
+        </div>
+        
+        <div class="process-modern">
+            <!-- 流程步骤 - 水平时间线 -->
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-node">
+                        <div class="step-circle">1</div>
+                        <div class="step-line"></div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-icon">
+                            <i class="fas fa-calendar-plus"></i>
+                        </div>
+                        <h4>预约采样</h4>
+                        <p>线上预约或社区现场登记，填写基本信息</p>
+                        <span class="step-time">约5分钟</span>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-node">
+                        <div class="step-circle">2</div>
+                        <div class="step-line"></div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-icon">
+                            <i class="fas fa-syringe"></i>
+                        </div>
+                        <h4>样本采集</h4>
+                        <p>专业医护人员采集外周血或尿液样本</p>
+                        <span class="step-time">约10分钟</span>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-node">
+                        <div class="step-circle">3</div>
+                        <div class="step-line"></div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-icon">
+                            <i class="fas fa-vial"></i>
+                        </div>
+                        <h4>RNA提取</h4>
+                        <p>实验室质控与循环RNA提取纯化</p>
+                        <span class="step-time">约1-2天</span>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-node">
+                        <div class="step-circle">4</div>
+                        <div class="step-line"></div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-icon">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <h4>高通量测序</h4>
+                        <p>全转录组测序，获取RNA表达谱数据</p>
+                        <span class="step-time">约3-5天</span>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-node">
+                        <div class="step-circle">5</div>
+                        <div class="step-line"></div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4>AI模型分析</h4>
+                        <p>生物信息学分析+机器学习风险评估</p>
+                        <span class="step-time">约1天</span>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-node">
+                        <div class="step-circle">6</div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <h4>报告解读</h4>
+                        <p>专业医生解读报告，提供健康建议</p>
+                        <span class="step-time">约30分钟</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 流程总结 -->
+            <div class="process-summary">
+                <div class="summary-item">
+                    <i class="fas fa-clock"></i>
+                    <span>全流程周期：7-10个工作日</span>
+                </div>
+                <div class="summary-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>样本保存：稳定保存6个月</span>
+                </div>
+                <div class="summary-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>隐私保护：全程匿名化处理</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== 多癌种覆盖 - 重新设计 ========== -->
+<section class="cancer-coverage-modern">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">多癌种覆盖</h2>
+            <p class="section-subtitle">一次检测，全面评估多种癌症风险</p>
+        </div>
+        
+        <div class="coverage-showcase">
+            <!-- 癌种卡片网格 -->
+            <div class="coverage-cards">
+                <div class="cancer-card">
+                    <div class="cancer-header">
+                        <div class="cancer-icon lung">
+                            <i class="fas fa-lungs"></i>
+                        </div>
+                        <div class="cancer-info">
+                            <h3>肺癌</h3>
+                            <span class="cancer-desc">Lung Cancer</span>
+                        </div>
+                    </div>
+                    <div class="cancer-stats">
+                        <div class="stat-row">
+                            <span class="stat-label">灵敏度</span>
+                            <span class="stat-value">85%</span>
+                            <div class="stat-bar">
+                                <div class="bar-fill" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">特异性</span>
+                            <span class="stat-value">92%</span>
+                            <div class="stat-bar">
+                                <div class="bar-fill" style="width: 92%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cancer-footer">
+                        <span class="risk-level low">早期发现率显著提升</span>
+                    </div>
+                </div>
+                
+                <div class="cancer-card">
+                    <div class="cancer-header">
+                        <div class="cancer-icon colorectal">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <div class="cancer-info">
+                            <h3>结直肠癌</h3>
+                            <span class="cancer-desc">Colorectal Cancer</span>
+                        </div>
+                    </div>
+                    <div class="cancer-stats">
+                        <div class="stat-row">
+                            <span class="stat-label">灵敏度</span>
+                            <span class="stat-value">83%</span>
+                            <div class="stat-bar">
+                                <div class="bar-fill" style="width: 83%"></div>
+                            </div>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">特异性</span>
+                            <span class="stat-value">90%</span>
+                            <div class="stat-bar">
+                                <div class="bar-fill" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cancer-footer">
+                        <span class="risk-level medium">建议定期筛查</span>
+                    </div>
+                </div>
+                
+                <div class="cancer-card">
+                    <div class="cancer-header">
+                        <div class="cancer-icon breast">
+                            <i class="fas fa-female"></i>
+                        </div>
+                        <div class="cancer-info">
+                            <h3>乳腺癌</h3>
+                            <span class="cancer-desc">Breast Cancer</span>
+                        </div>
+                    </div>
+                    <div class="cancer-stats">
+                        <div class="stat-row">
+                            <span class="stat-label">灵敏度</span>
+                            <span class="stat-value">88%</span>
+                            <div class="stat-bar">
+                                <div class="bar-fill" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">特异性</span>
+                            <span class="stat-value">94%</span>
+                            <div class="stat-bar">
+                                <div class="bar-fill" style="width: 94%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cancer-footer">
+                        <span class="risk-level low">女性专属筛查</span>
+                    </div>
+                </div>
+                
+                <div class="cancer-card">
+                    <div class="cancer-header">
+                        <div class="cancer-icon liver">
+                            <i class="fas fa-liver"></i>
+                        </div>
+                        <div class="cancer-info">
+                            <h3>肝癌</h3>
+                            <span class="cancer-desc">Liver Cancer</span>
+                        </div>
+                    </div>
+                    <div class="cancer-stats">
+                        <div class="stat-row">
+                            <span class="stat-label">灵敏度</span>
+                            <span class="stat-value">82%</span>
+                            <div class="stat-bar">
+                                <div class="bar-fill" style="width: 82%"></div>
+                            </div>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">特异性</span>
+                            <span class="stat-value">89%</span>
+                            <div class="stat-bar">
+                                <div class="bar-fill" style="width: 89%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cancer-footer">
+                        <span class="risk-level medium">高危人群重点筛查</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 癌种覆盖说明 -->
+            <div class="coverage-note">
+                <div class="note-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="note-text">
+                    <strong>持续扩展中</strong><br>
+                    胃癌、食管癌、宫颈癌等多种癌症标志物正在临床验证中，即将上线
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 预约表单 - 简约大气 -->
+<section class="booking-section" id="booking">
+    <div class="container">
+        <div class="booking-card">
+            <div class="booking-left">
+                <h3>预约筛查</h3>
+                <p>填写预约信息，我们的工作人员将在1-2个工作日内与您联系，确认采样时间和地点。</p>
+                <div class="booking-features">
+                    <div class="feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>专业医护采样</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>7-10个工作日出具报告</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>一对一报告解读</span>
+                    </div>
+                </div>
+            </div>
+            <div class="booking-right">
+                <form id="screeningForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>姓名 <span class="required">*</span></label>
+                            <input type="text" class="form-control" id="name" placeholder="请输入姓名" required>
+                        </div>
+                        <div class="form-group">
+                            <label>联系电话 <span class="required">*</span></label>
+                            <input type="tel" class="form-control" id="phone" placeholder="请输入手机号" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>年龄</label>
+                            <input type="number" class="form-control" id="age" placeholder="请输入年龄">
+                        </div>
+                        <div class="form-group">
+                            <label>所属社区/单位</label>
+                            <input type="text" class="form-control" id="community" placeholder="如：朝阳区某某社区">
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>预约日期</label>
+                        <input type="date" class="form-control" id="appointmentDate">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>备注信息</label>
+                        <textarea class="form-control" id="notes" rows="2" placeholder="如有特殊情况，请备注说明"></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-paper-plane"></i> 提交预约
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 常见问题 -->
+<section class="faq-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">常见问题</h2>
+            <p class="section-subtitle">关于RNA液体活检，您可能想了解的问题</p>
+        </div>
+        
+        <div class="faq-grid">
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fas fa-question-circle"></i>
+                    <span>RNA液体活检与传统体检有什么区别？</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>传统体检主要检测已形成的肿瘤标志物，而RNA液体活检检测的是循环RNA，能够在癌症早期甚至癌前阶段发现异常信号，比传统影像检查提前6-12个月。</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fas fa-question-circle"></i>
+                    <span>检测结果准确吗？</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>我们的检测技术经过大量临床样本验证，肺癌灵敏度达85%、特异性92%，结直肠癌灵敏度83%、特异性90%。但本筛查为健康管理性质，不能替代临床诊断。</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fas fa-question-circle"></i>
+                    <span>检测需要多长时间出结果？</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>从样本接收到出具报告，通常需要7-10个工作日。报告将通过线上平台推送，并安排专业人员一对一解读。</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fas fa-question-circle"></i>
+                    <span>如何保护我的隐私？</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>我们严格遵守生物安全法规和伦理规范，所有样本匿名化处理，检测数据加密存储，确保您的个人信息和检测结果安全。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 免责声明 -->
+<div class="container mb-5">
+    <div class="disclaimer">
+        <i class="fas fa-exclamation-triangle"></i>
+        <div>
+            <strong>重要提示：</strong> 本筛查为科研/科普性质，不能替代临床诊断。检测结果仅供健康管理参考，高风险人群请到正规医院进一步检查确诊。
+        </div>
+    </div>
+</div>
+
+<style>
+/* ========== RNA页面专用样式 ========== */
+
+/* 英雄区域 */
+.rna-hero-section {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: white;
+    padding: 80px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.rna-hero-section .hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.rna-hero-section .hero-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.rna-hero-section .hero-subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.btn-outline-white {
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+}
+
+.btn-outline-white:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: white;
+}
+
+/* 技术优势 */
+.advantages-section {
+    padding: 80px 0;
+    background: #ffffff;
+}
+
+.advantages-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.advantage-card {
+    text-align: center;
+    padding: 32px 24px;
+    background: #f8fafc;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.advantage-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+.advantage-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #4361ee10 0%, #7209b710 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.advantage-icon i {
+    font-size: 28px;
+    color: #4361ee;
+}
+
+.advantage-card h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.advantage-card p {
+    color: #6c757d;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* 适合人群 */
+.audience-section {
+    padding: 80px 0;
+    background: #f8fafc;
+}
+
+.audience-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.audience-item {
+    text-align: center;
+    padding: 24px 16px;
+    background: white;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+}
+
+.audience-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.audience-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #4361ee10 0%, #7209b710 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+}
+
+.audience-icon i {
+    font-size: 22px;
+    color: #4361ee;
+}
+
+.audience-item h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.audience-item p {
+    font-size: 0.75rem;
+    color: #6c757d;
+}
+
+/* ========== 检测流程模块 - 全新设计 ========== */
+.process-modern-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+}
+
+.process-modern {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.process-steps {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 50px;
+}
+
+.process-step {
+    flex: 1;
+    min-width: 160px;
+    text-align: center;
+    position: relative;
+}
+
+.step-node {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.step-circle {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, #4361ee 0%, #7209b7 100%);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
+}
+
+.step-line {
+    position: absolute;
+    top: 28px;
+    left: 50%;
+    width: calc(100% + 20px);
+    height: 2px;
+    background: linear-gradient(90deg, #4361ee, #cbd5e1);
+    z-index: 1;
+}
+
+.process-step:last-child .step-line {
+    display: none;
+}
+
+.step-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px 16px;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.step-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+.step-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #4361ee10 0%, #7209b710 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+}
+
+.step-icon i {
+    font-size: 24px;
+    color: #4361ee;
+}
+
+.step-card h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #1a1a2e;
+}
+
+.step-card p {
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.step-time {
+    display: inline-block;
+    font-size: 0.7rem;
+    color: #4361ee;
+    background: #e8f0fe;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.process-summary {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding-top: 30px;
+    border-top: 1px solid #e2e8f0;
+    margin-top: 20px;
+}
+
+.summary-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: #1a1a2e;
+}
+
+.summary-item i {
+    font-size: 18px;
+    color: #4361ee;
+}
+
+/* ========== 多癌种覆盖模块 - 全新设计 ========== */
+.cancer-coverage-modern {
+    padding: 80px 0;
+    background: #ffffff;
+}
+
+.coverage-showcase {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.coverage-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.cancer-card {
+    background: #f8fafc;
+    border-radius: 20px;
+    padding: 24px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.cancer-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.08);
+    background: #ffffff;
+}
+
+.cancer-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.cancer-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cancer-icon.lung {
+    background: linear-gradient(135deg, #4361ee20 0%, #3a0ca320 100%);
+}
+
+.cancer-icon.lung i {
+    font-size: 28px;
+    color: #4361ee;
+}
+
+.cancer-icon.colorectal {
+    background: linear-gradient(135deg, #4cc9f020 0%, #4cc9f030 100%);
+}
+
+.cancer-icon.colorectal i {
+    font-size: 28px;
+    color: #4cc9f0;
+}
+
+.cancer-icon.breast {
+    background: linear-gradient(135deg, #f7258520 0%, #f7258530 100%);
+}
+
+.cancer-icon.breast i {
+    font-size: 28px;
+    color: #f72585;
+}
+
+.cancer-icon.liver {
+    background: linear-gradient(135deg, #ffc10720 0%, #ffc10730 100%);
+}
+
+.cancer-icon.liver i {
+    font-size: 28px;
+    color: #ffc107;
+}
+
+.cancer-info h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.cancer-desc {
+    font-size: 0.75rem;
+    color: #6c757d;
+}
+
+.cancer-stats {
+    margin-bottom: 20px;
+}
+
+.stat-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.stat-label {
+    width: 65px;
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+.stat-value {
+    width: 45px;
+    font-weight: 700;
+    color: #1a1a2e;
+}
+
+.stat-bar {
+    flex: 1;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4361ee, #7209b7);
+    border-radius: 4px;
+}
+
+.cancer-footer {
+    text-align: center;
+}
+
+.risk-level {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.risk-level.low {
+    background: #e8f0fe;
+    color: #4361ee;
+}
+
+.risk-level.medium {
+    background: #fff3e0;
+    color: #ffc107;
+}
+
+.coverage-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 24px;
+    background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+    border-radius: 16px;
+    border: 1px dashed #cbd5e1;
+}
+
+.note-icon i {
+    font-size: 32px;
+    color: #4361ee;
+}
+
+.note-text {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.note-text strong {
+    color: #1a1a2e;
+}
+
+/* 预约表单 */
+.booking-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #4361ee 0%, #7209b7 100%);
+}
+
+.booking-card {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.booking-left {
+    padding: 48px 40px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: white;
+}
+
+.booking-left h3 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.booking-left p {
+    font-size: 0.95rem;
+    opacity: 0.8;
+    line-height: 1.6;
+    margin-bottom: 32px;
+}
+
+.booking-features {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.booking-features .feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.booking-features .feature i {
+    font-size: 20px;
+    color: #4cc9f0;
+}
+
+.booking-right {
+    padding: 48px 40px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group.full-width {
+    grid-column: span 2;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #1a1a2e;
+}
+
+.required {
+    color: #f72585;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #4361ee;
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+}
+
+textarea.form-control {
+    resize: vertical;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #4361ee 0%, #7209b7 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
+}
+
+/* 常见问题 */
+.faq-section {
+    padding: 80px 0;
+    background: #ffffff;
+}
+
+.faq-grid {
+    max-width: 800px;
+    margin: 40px auto 0;
+}
+
+.faq-item {
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 16px;
+}
+
+.faq-question {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.faq-question i:first-child {
+    color: #4361ee;
+    font-size: 18px;
+}
+
+.faq-question span {
+    flex: 1;
+}
+
+.faq-question i:last-child {
+    color: #6c757d;
+    transition: transform 0.3s;
+}
+
+.faq-item.open .faq-question i:last-child {
+    transform: rotate(180deg);
+}
+
+.faq-answer {
+    display: none;
+    padding: 0 0 16px 30px;
+    color: #6c757d;
+    line-height: 1.6;
+}
+
+.faq-item.open .faq-answer {
+    display: block;
+}
+
+/* 免责声明 */
+.disclaimer {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 16px 20px;
+    border-radius: 12px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.disclaimer i {
+    color: #ffc107;
+    font-size: 20px;
+    margin-top: 2px;
+}
+
+.disclaimer div {
+    flex: 1;
+    font-size: 0.85rem;
+    color: #856404;
+}
+
+/* 响应式 */
+@media (max-width: 1024px) {
+    .advantages-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .audience-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .process-steps {
+        justify-content: center;
+    }
+    
+    .process-step {
+        min-width: 200px;
+        flex: 0 0 calc(33.33% - 20px);
+    }
+    
+    .step-line {
+        display: none;
+    }
+    
+    .coverage-cards {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+        margin: 0 auto 40px;
+    }
+    
+    .booking-card {
+        grid-template-columns: 1fr;
+    }
+    
+    .booking-left {
+        text-align: center;
+    }
+    
+    .booking-features {
+        align-items: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .rna-hero-section .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .advantages-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .audience-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .process-step {
+        flex: 0 0 100%;
+    }
+    
+    .process-summary {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    
+    .form-group.full-width {
+        grid-column: span 1;
+    }
+    
+    .booking-left,
+    .booking-right {
+        padding: 32px 24px;
+    }
+}
+</style>
+
+<script>
+// FAQ 折叠功能
+document.querySelectorAll('.faq-question').forEach(question => {
+    question.addEventListener('click', () => {
+        const faqItem = question.parentElement;
+        faqItem.classList.toggle('open');
+    });
+});
+
+// 表单提交
+document.getElementById('screeningForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    
+    if (!name || !phone) {
+        alert('请填写姓名和联系电话');
+        return;
+    }
+    
+    const submitBtn = e.target.querySelector('.btn-submit');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<div class="loading-spinner-small"></div> 提交中...';
+    submitBtn.disabled = true;
+    
+    setTimeout(() => {
+        alert('预约已提交！工作人员将在1-2个工作日内与您联系。');
+        e.target.reset();
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+    }, 1000);
+});
+
+// 页面加载时检查来源
+document.addEventListener('DOMContentLoaded', function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const source = urlParams.get('source');
+    const hasAbnormality = urlParams.get('abnormality');
+    const riskLevel = urlParams.get('risk');
+    
+    if (source === 'basic_exam') {
+        let message = '';
+        if (hasAbnormality === 'true') {
+            message = '您的基礎检查结果异常且风险等级较高，建议进行RNA液体活检进行精准筛查。';
+        } else if (riskLevel === 'high') {
+            message = '您的风险等级较高，RNA液体活检可以帮助您更早发现潜在风险。';
+        }
+        
+        if (message) {
+            showInfoAlert(message);
+        }
+    }
+});
+
+function showInfoAlert(message) {
+    const alertHtml = `
+        <div class="info-alert" style="background: #e8f0fe; border-left: 4px solid #4361ee; padding: 16px 20px; border-radius: 12px; margin-bottom: 24px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <i class="fas fa-info-circle" style="color: #4361ee; font-size: 20px;"></i>
+                <div>
+                    <strong>温馨提示</strong>
+                    <p style="margin: 4px 0 0 0; font-size: 0.85rem;">${message}</p>
+                </div>
+            </div>
+        </div>
+    `;
+    const header = document.querySelector('.rna-hero-section .container');
+    if (header) {
+        header.insertAdjacentHTML('afterbegin', alertHtml);
+    }
+}
+</script>
+{% endblock %}

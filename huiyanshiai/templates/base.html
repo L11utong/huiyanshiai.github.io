@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}慧眼识癌 - 癌症风险综合预测平台{% endblock %}</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- 自定义样式 -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    {% block styles %}{% endblock %}
+</head>
+<body>
+    <!-- 简约导航栏 -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <!-- Logo -->
+            <a href="{{ url_for('index') }}" class="navbar-brand">
+                <i class="fas fa-heartbeat"></i>
+                <span>慧眼识癌</span>
+            </a>
+            
+            <!-- 移动端菜单按钮 -->
+            <button class="navbar-toggle" id="navbarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <!-- 导航菜单 -->
+            <div class="navbar-menu" id="navbarMenu">
+                <!-- 主导航 - 精简为4个核心入口 -->
+                <div class="nav-links">
+                    <a href="{{ url_for('index') }}" class="nav-link {% if request.endpoint == 'index' %}active{% endif %}">
+                        <i class="fas fa-home"></i>
+                        <span>首页</span>
+                    </a>
+                    
+                    <!-- 筛查服务下拉菜单 -->
+                    <div class="dropdown">
+                        <button class="dropdown-btn">
+                            <i class="fas fa-stethoscope"></i>
+                            <span>筛查服务</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a href="{{ url_for('risk_screening') }}">
+                                <i class="fas fa-clipboard-list"></i> 风险初筛
+                            </a>
+                            <a href="{{ url_for('basic_examination') }}">
+                                <i class="fas fa-stethoscope"></i> 基础检查
+                            </a>
+                            <a href="{{ url_for('rna_screening') }}">
+                                <i class="fas fa-droplet"></i> RNA液体活检预约
+                            </a>
+                            <a href="{{ url_for('rna_diagnosis') }}">
+                                <i class="fas fa-droplet"></i> RNA液体活检诊断
+                            </a>
+                            <a href="{{ url_for('cancer_diagnosis') }}">
+                                <i class="fas fa-microscope"></i> AI影像诊断
+                            </a>
+                            
+                        </div>
+                    </div>
+                    
+                    <a href="{{ url_for('product_services') }}" class="nav-link {% if request.endpoint == 'product_services' %}active{% endif %}">
+                        <i class="fas fa-boxes"></i>
+                        <span>产品服务</span>
+                    </a>    
+                    <a href="{{ url_for('data_analysis') }}" class="nav-link {% if request.endpoint == 'data_analysis' %}active{% endif %}">
+                        <i class="fas fa-upload"></i>
+                        <span>数据提交</span>
+                    </a>
+                    
+                    <a href="{{ url_for('partners') }}" class="nav-link {% if request.endpoint == 'partners' %}active{% endif %}">
+                        <i class="fas fa-handshake"></i>
+                        <span>合作伙伴</span>
+                    </a>
+                </div>
+                
+                <!-- 右侧操作区 -->
+                <div class="nav-actions">
+                    {% if session.get('is_admin') %}
+                    <div class="dropdown admin-dropdown">
+                        <button class="admin-btn">
+                            <i class="fas fa-user-shield"></i>
+                            <span>{{ session.get('username', '管理员') }}</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a href="{{ url_for('admin_dashboard') }}">
+                                <i class="fas fa-tachometer-alt"></i> 仪表板
+                            </a>
+                            <a href="{{ url_for('admin_data_statistics') }}">
+                                <i class="fas fa-chart-line"></i> 数据统计
+                            </a>
+                            <a href="{{ url_for('user_management') }}">
+                                <i class="fas fa-users"></i> 用户管理
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="{{ url_for('admin_logout') }}" class="logout-link">
+                                <i class="fas fa-sign-out-alt"></i> 退出登录
+                            </a>
+                        </div>
+                    </div>
+                    {% else %}
+                    <a href="{{ url_for('admin_login') }}" class="login-btn">
+                        <i class="fas fa-lock"></i>
+                        <span>管理员</span>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="flash-message flash-{{ category }}">
+                        {% if category == 'info' %}
+                            <i class="fas fa-info-circle"></i>
+                        {% elif category == 'success' %}
+                            <i class="fas fa-check-circle"></i>
+                        {% elif category == 'error' %}
+                            <i class="fas fa-exclamation-circle"></i>
+                        {% elif category == 'warning' %}
+                            <i class="fas fa-exclamation-triangle"></i>
+                        {% endif %}
+                        {{ message|safe }}
+                        <button class="flash-close" onclick="this.parentElement.remove()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- 页面特定脚本 -->
+    {% block scripts %}{% endblock %}
+    
+    <script>
+        // 移动端菜单切换
+        const toggle = document.getElementById('navbarToggle');
+        const menu = document.getElementById('navbarMenu');
+        
+        if (toggle && menu) {
+            toggle.addEventListener('click', function() {
+                menu.classList.toggle('active');
+            });
+        }
+        
+        // 下拉菜单控制
+        const dropdownBtns = document.querySelectorAll('.dropdown-btn');
+        const adminBtns = document.querySelectorAll('.admin-btn');
+        
+        function closeAllDropdowns() {
+            document.querySelectorAll('.dropdown').forEach(dropdown => {
+                dropdown.classList.remove('open');
+            });
+        }
+        
+        dropdownBtns.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const dropdown = this.closest('.dropdown');
+                const isOpen = dropdown.classList.contains('open');
+                closeAllDropdowns();
+                if (!isOpen) dropdown.classList.add('open');
+            });
+        });
+        
+        adminBtns.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const dropdown = this.closest('.dropdown');
+                const isOpen = dropdown.classList.contains('open');
+                closeAllDropdowns();
+                if (!isOpen) dropdown.classList.add('open');
+            });
+        });
+        
+        document.addEventListener('click', function() {
+            closeAllDropdowns();
+        });
+    </script>
+</body>
+</html>

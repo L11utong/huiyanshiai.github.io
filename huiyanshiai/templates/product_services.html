@@ -1,0 +1,644 @@
+{% extends "base.html" %}
+
+{% block title %}产品服务 - 慧眼识癌{% endblock %}
+
+{% block content %}
+<!-- 页面头部 -->
+<section class="product-header">
+    <div class="container">
+        <div class="header-content">
+            <h1><i class="fas fa-boxes"></i> 产品服务</h1>
+            <p>专业的癌症风险评估与预防服务</p>
+            <div class="header-badge">
+                <span class="badge">基层早筛的AI普惠型平台</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 套餐推荐区域 -->
+<section class="packages-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>推荐套餐</h2>
+            <p>多种套餐选择，满足不同人群需求</p>
+        </div>
+        
+        <div class="packages-grid">
+            <!-- 公益免费套餐 -->
+            <div class="package-card free">
+                <div class="package-badge">公益项目</div>
+                <div class="package-header">
+                    <h3>公益免费套餐</h3>
+                    <p class="package-subtitle">面向社区低保户、特困老人、残疾人、80岁以上高龄老人、困难党员等特殊群体</p>
+                </div>
+                <div class="package-price">
+                    <span class="price">免费</span>
+                </div>
+                <div class="package-features">
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> 4种高发癌种筛查</li>
+                        <li><i class="fas fa-check-circle"></i> 基础报告解读</li>
+                        <li><i class="fas fa-check-circle"></i> 1次随访</li>
+                        <li><i class="fas fa-check-circle"></i> 基础健康建议</li>
+                        <li><i class="fas fa-check-circle"></i> 公益科普服务</li>
+                    </ul>
+                </div>
+                <div class="package-action">
+                    <button class="btn-apply" onclick="applyForPackage('公益免费套餐')">
+                        申请公益名额 <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 普惠基础套餐 -->
+            <div class="package-card basic">
+                <div class="package-header">
+                    <h3>普惠基础套餐</h3>
+                    <p class="package-subtitle">主要面向普通健康人群、无家族病史、无不良生活习惯者</p>
+                </div>
+                <div class="package-price">
+                    <span class="price">¥69</span>
+                    <span class="unit">/次</span>
+                </div>
+                <div class="package-features">
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> 1种自选癌症筛查</li>
+                        <li><i class="fas fa-check-circle"></i> 简易报告解读</li>
+                        <li><i class="fas fa-check-circle"></i> 基础健康建议</li>
+                        <li><i class="fas fa-check-circle"></i> 采样包免费邮寄</li>
+                        <li><i class="fas fa-check-circle"></i> 申请材料自动加密存储</li>
+                    </ul>
+                </div>
+                <div class="package-action">
+                    <button class="btn-buy" onclick="buyPackage('普惠基础套餐', 69)">
+                        立即购买 <i class="fas fa-shopping-cart"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 核心服务套餐 -->
+            <div class="package-card core">
+                <div class="package-badge hot">热门推荐</div>
+                <div class="package-header">
+                    <h3>核心服务套餐</h3>
+                    <p class="package-subtitle">主要面向40岁以上中老年人、有吸烟饮酒等不良习惯及普通慢病风险人群</p>
+                </div>
+                <div class="package-price">
+                    <span class="price">¥139</span>
+                    <span class="unit">/次</span>
+                </div>
+                <div class="package-features">
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> 5种高发癌种筛查</li>
+                        <li><i class="fas fa-check-circle"></i> 专家一对一解读（线上）</li>
+                        <li><i class="fas fa-check-circle"></i> 专属健康顾问</li>
+                        <li><i class="fas fa-check-circle"></i> 个性化干预方案</li>
+                        <li><i class="fas fa-check-circle"></i> 1次年度随访</li>
+                        <li><i class="fas fa-check-circle"></i> 报告密码解锁查看</li>
+                    </ul>
+                </div>
+                <div class="package-action">
+                    <button class="btn-buy" onclick="buyPackage('核心服务套餐', 139)">
+                        立即购买 <i class="fas fa-shopping-cart"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 高危专项套餐 -->
+            <div class="package-card high-risk">
+                <div class="package-badge">专项筛查</div>
+                <div class="package-header">
+                    <h3>高危专项套餐</h3>
+                    <p class="package-subtitle">主要面向有癌症家族史、长期高危职业暴露、严重慢病患者等高危人群</p>
+                </div>
+                <div class="package-price">
+                    <span class="price">¥199</span>
+                    <span class="unit">/次</span>
+                </div>
+                <div class="package-features">
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> 10种高发癌种筛查</li>
+                        <li><i class="fas fa-check-circle"></i> 专家一对一解读（线上+线下可选）</li>
+                        <li><i class="fas fa-check-circle"></i> 个性化干预方案</li>
+                        <li><i class="fas fa-check-circle"></i> 3次随访</li>
+                        <li><i class="fas fa-check-circle"></i> 2次绿色转诊</li>
+                        <li><i class="fas fa-check-circle"></i> 家属1次免费基础筛查</li>
+                    </ul>
+                </div>
+                <div class="package-action">
+                    <button class="btn-buy" onclick="buyPackage('高危专项套餐', 199)">
+                        立即购买 <i class="fas fa-shopping-cart"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 年度守护套餐 -->
+            <div class="package-card yearly">
+                <div class="package-badge">年度推荐</div>
+                <div class="package-header">
+                    <h3>年度守护套餐</h3>
+                    <p class="package-subtitle">主要面向注重长期健康管理的家庭、中老年高危人群，提供持续性年度守护服务</p>
+                </div>
+                <div class="package-price">
+                    <span class="price">¥299</span>
+                    <span class="unit">/年</span>
+                </div>
+                <div class="package-features">
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> 全年2次核心服务套餐</li>
+                        <li><i class="fas fa-check-circle"></i> 季度深度健康报告</li>
+                        <li><i class="fas fa-check-circle"></i> 定制化干预方案</li>
+                        <li><i class="fas fa-check-circle"></i> 6次随访</li>
+                        <li><i class="fas fa-check-circle"></i> 全程转诊陪同</li>
+                        <li><i class="fas fa-check-circle"></i> 家属2次免费基础筛查</li>
+                    </ul>
+                </div>
+                <div class="package-action">
+                    <button class="btn-buy" onclick="buyPackage('年度守护套餐', 299)">
+                        立即购买 <i class="fas fa-shopping-cart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 套餐对比表 -->
+<section class="compare-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>套餐对比</h2>
+            <p>详细对比各套餐服务内容</p>
+        </div>
+        
+        <div class="compare-table-wrapper">
+            <table class="compare-table">
+                <thead>
+                    <tr>
+                        <th>服务项目</th>
+                        <th>公益免费套餐</th>
+                        <th>普惠基础套餐</th>
+                        <th>核心服务套餐</th>
+                        <th>高危专项套餐</th>
+                        <th>年度守护套餐</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>癌种筛查数量</td>
+                        <td>4种</td>
+                        <td>1种（自选）</td>
+                        <td>5种</td>
+                        <td>10种</td>
+                        <td>全年2次核心套餐</td>
+                    </tr>
+                    <tr>
+                        <td>报告解读</td>
+                        <td>基础解读</td>
+                        <td>简易解读</td>
+                        <td>专家一对一（线上）</td>
+                        <td>专家一对一（线上+线下）</td>
+                        <td>季度深度报告</td>
+                    </tr>
+                    <tr>
+                        <td>健康顾问</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>专属健康顾问</td>
+                        <td>个性化干预方案</td>
+                        <td>定制化干预方案</td>
+                    </tr>
+                    <tr>
+                        <td>随访次数</td>
+                        <td>1次</td>
+                        <td>-</td>
+                        <td>1次年度</td>
+                        <td>3次</td>
+                        <td>6次</td>
+                    </tr>
+                    <tr>
+                        <td>专家咨询</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>无限次</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>绿色转诊</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>2次</td>
+                        <td>全程陪同</td>
+                    </tr>
+                    <tr>
+                        <td>家属免费筛查</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>1次</td>
+                        <td>2次</td>
+                    </tr>
+                    <tr>
+                        <td>采样包邮寄</td>
+                        <td>-</td>
+                        <td>免费</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>数据加密存储</td>
+                        <td>-</td>
+                        <td>自动加密</td>
+                        <td>密码解锁</td>
+                        <td>自动加密</td>
+                        <td>自动加密</td>
+                    </tr>
+                    <tr>
+                        <td>价格</td>
+                        <td class="price-cell">免费</td>
+                        <td class="price-cell">¥69/次</td>
+                        <td class="price-cell">¥139/次</td>
+                        <td class="price-cell">¥199/次</td>
+                        <td class="price-cell">¥299/年</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- 服务流程 -->
+<section class="process-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>服务流程</h2>
+            <p>简单四步，轻松完成筛查</p>
+        </div>
+        
+        <div class="process-steps">
+            <div class="step">
+                <div class="step-number">01</div>
+                <div class="step-content">
+                    <h4>在线购买</h4>
+                    <p>选择合适套餐，在线下单</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">02</div>
+                <div class="step-content">
+                    <h4>采样寄送</h4>
+                    <p>收到采样包，按要求采样寄回</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">03</div>
+                <div class="step-content">
+                    <h4>实验室检测</h4>
+                    <p>专业实验室进行RNA检测分析</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">04</div>
+                <div class="step-content">
+                    <h4>报告解读</h4>
+                    <p>专家解读报告，提供健康建议</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* ========== 产品服务页面样式 ========== */
+
+.product-header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: white;
+    padding: 60px 0;
+    text-align: center;
+}
+
+.product-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+}
+
+.product-header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin-bottom: 20px;
+}
+
+.header-badge .badge {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(76, 201, 240, 0.2);
+    border: 1px solid rgba(76, 201, 240, 0.5);
+    border-radius: 30px;
+    font-size: 0.85rem;
+    color: #4cc9f0;
+}
+
+/* 套餐区域 */
+.packages-section {
+    padding: 60px 0;
+    background: #f8fafc;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-header h2 {
+    font-size: 2rem;
+    color: #1a1a2e;
+    margin-bottom: 12px;
+}
+
+.section-header p {
+    color: #6c757d;
+}
+
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* 套餐卡片 */
+.package-card {
+    background: white;
+    border-radius: 20px;
+    padding: 28px;
+    position: relative;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.package-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.package-badge {
+    position: absolute;
+    top: -10px;
+    right: 20px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.package-card.free .package-badge {
+    background: #28a745;
+    color: white;
+}
+
+.package-card.core .package-badge {
+    background: #ffc107;
+    color: #856404;
+}
+
+.package-card.high-risk .package-badge {
+    background: #f72585;
+    color: white;
+}
+
+.package-card.yearly .package-badge {
+    background: #4361ee;
+    color: white;
+}
+
+.package-header h3 {
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+    color: #1a1a2e;
+}
+
+.package-subtitle {
+    font-size: 0.8rem;
+    color: #6c757d;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+.package-price {
+    text-align: center;
+    padding: 15px 0;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 20px;
+}
+
+.package-price .price {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #4361ee;
+}
+
+.package-price .unit {
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+.package-features ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+}
+
+.package-features li {
+    padding: 8px 0;
+    font-size: 0.85rem;
+    color: #4a5568;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.package-features li i {
+    color: #4361ee;
+    font-size: 0.8rem;
+}
+
+.package-action {
+    text-align: center;
+}
+
+.btn-apply, .btn-buy {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 40px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 100%;
+}
+
+.btn-apply {
+    background: #28a745;
+    color: white;
+}
+
+.btn-apply:hover {
+    background: #1e7e34;
+    transform: translateY(-2px);
+}
+
+.btn-buy {
+    background: linear-gradient(135deg, #4361ee, #7209b7);
+    color: white;
+}
+
+.btn-buy:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
+}
+
+/* 套餐对比表 */
+.compare-section {
+    padding: 60px 0;
+    background: white;
+}
+
+.compare-table-wrapper {
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+.compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    min-width: 800px;
+}
+
+.compare-table th,
+.compare-table td {
+    padding: 12px 16px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.compare-table th {
+    background: #f8fafc;
+    font-weight: 600;
+    color: #1a1a2e;
+}
+
+.compare-table th:first-child,
+.compare-table td:first-child {
+    text-align: left;
+    font-weight: 500;
+    background: #fafbfc;
+}
+
+.compare-table td.price-cell {
+    font-weight: 700;
+    color: #4361ee;
+}
+
+/* 服务流程 */
+.process-section {
+    padding: 60px 0;
+    background: #f8fafc;
+}
+
+.process-steps {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.process-steps::before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: linear-gradient(90deg, #4361ee, #7209b7);
+    opacity: 0.3;
+}
+
+.step {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    flex: 1;
+}
+
+.step-number {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #4361ee, #7209b7);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 auto 16px;
+}
+
+.step-content h4 {
+    font-size: 1rem;
+    margin-bottom: 6px;
+}
+
+.step-content p {
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .packages-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .process-steps {
+        flex-direction: column;
+        gap: 30px;
+    }
+    
+    .process-steps::before {
+        display: none;
+    }
+    
+    .product-header h1 {
+        font-size: 1.8rem;
+    }
+}
+</style>
+
+<script>
+// 申请公益名额
+function applyForPackage(packageName) {
+    alert(`感谢您关注${packageName}！\n请填写公益申请信息，工作人员将在3个工作日内与您联系。`);
+    // 可以跳转到申请表单页面
+    // window.location.href = "/apply?package=" + encodeURIComponent(packageName);
+}
+
+// 购买套餐
+function buyPackage(packageName, price) {
+    if (confirm(`确认购买${packageName}，金额：¥${price}？\n点击确定后进入结算页面。`)) {
+        alert(`正在跳转到结算页面...\n套餐：${packageName}\n金额：¥${price}`);
+        // 可以跳转到结算页面
+        // window.location.href = `/checkout?package=${encodeURIComponent(packageName)}&price=${price}`;
+    }
+}
+</script>
+{% endblock %}

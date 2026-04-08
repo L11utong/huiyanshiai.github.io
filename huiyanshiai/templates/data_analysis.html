@@ -1,0 +1,343 @@
+{% extends "base.html" %}
+
+{% block title %}健康数据提交 - 慧眼识癌{% endblock %}
+
+{% block content %}
+<!-- 页面头部 -->
+<section class="data-analysis-header">
+    <div class="container">
+        <h1>健康数据提交</h1>
+        <p>填写您的健康信息，系统将为您进行专业的健康风险评估，并生成详细报告</p>
+        <div class="hero-actions">
+            <a href="#data-form" class="btn btn-white">
+                <i class="fas fa-upload"></i> 填写信息
+            </a>
+            <a href="{{ url_for('rna_screening') }}" class="btn btn-outline-white">
+                <i class="fas fa-droplet"></i> RNA液体活检
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- 数据输入表单 -->
+<section id="data-form" class="data-input-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>健康信息收集</h2>
+            <p>请如实填写以下信息，系统将基于多维度数据进行综合分析</p>
+        </div>
+        
+        <div class="health-form-container">
+            <div class="form-header">
+                <h3><i class="fas fa-user-md"></i> 个人信息收集表</h3>
+                <p>所有信息都将严格保密，仅用于健康分析</p>
+            </div>
+            
+            <form method="POST" action="{{ url_for('submit_health_data') }}" id="healthDataForm" class="form-body">
+                <!-- 基础信息 -->
+                <div class="form-group">
+                    <h4 style="color: var(--primary-color); margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 2px solid #f0f0f0;">
+                        <i class="fas fa-id-card"></i> 基本信息
+                    </h4>
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="patient_name" class="form-label">
+                            姓名 <span class="required">*</span>
+                        </label>
+                        <input type="text" id="patient_name" name="patient_name" 
+                               class="form-control" required placeholder="请输入您的姓名">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="age" class="form-label">
+                            年龄 <span class="required">*</span>
+                        </label>
+                        <input type="number" id="age" name="age" 
+                               class="form-control" required min="0" max="120" placeholder="请输入年龄">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="gender" class="form-label">
+                            性别 <span class="required">*</span>
+                        </label>
+                        <div class="select-wrapper">
+                            <select id="gender" name="gender" class="form-control" required>
+                                <option value="">请选择性别</option>
+                                <option value="男">男</option>
+                                <option value="女">女</option>
+                                <option value="其他">其他</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 生活习惯 -->
+                <div class="form-group">
+                    <h4 style="color: var(--primary-color); margin: 2rem 0 1.5rem; padding-bottom: 0.5rem; border-bottom: 2px solid #f0f0f0;">
+                        <i class="fas fa-heartbeat"></i> 生活习惯
+                    </h4>
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="smoking_history" class="form-label">吸烟史</label>
+                        <input type="text" id="smoking_history" name="smoking_history" 
+                               class="form-control" placeholder="例如：从未吸烟、吸烟10年、已戒烟5年">
+                        <div class="form-text">如实填写有助于准确评估健康风险</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="alcohol_consumption" class="form-label">饮酒情况</label>
+                        <div class="select-wrapper">
+                            <select id="alcohol_consumption" name="alcohol_consumption" class="form-control">
+                                <option value="从不">从不</option>
+                                <option value="偶尔">偶尔</option>
+                                <option value="经常">经常</option>
+                                <option value="大量">大量</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="physical_activity" class="form-label">体力活动</label>
+                        <div class="select-wrapper">
+                            <select id="physical_activity" name="physical_activity" class="form-control">
+                                <option value="很少">很少</option>
+                                <option value="适度">适度</option>
+                                <option value="经常">经常</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 医学指标 -->
+                <div class="form-group">
+                    <h4 style="color: var(--primary-color); margin: 2rem 0 1.5rem; padding-bottom: 0.5rem; border-bottom: 2px solid #f0f0f0;">
+                        <i class="fas fa-stethoscope"></i> 医学指标
+                    </h4>
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="bmi" class="form-label">BMI指数</label>
+                        <input type="number" step="0.1" id="bmi" name="bmi" 
+                               class="form-control" placeholder="例如：22.5" min="10" max="50">
+                        <div class="form-text">体重(kg) / 身高(m)²</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="family_history" class="form-label">家族病史</label>
+                        <div class="select-wrapper">
+                            <select id="family_history" name="family_history" class="form-control">
+                                <option value="false">无</option>
+                                <option value="true">有</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="risk_level" class="form-label">自我风险评估</label>
+                        <div class="select-wrapper">
+                            <select id="risk_level" name="risk_level" class="form-control">
+                                <option value="低">低风险</option>
+                                <option value="中">中等风险</option>
+                                <option value="高">高风险</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="tumor_marker" class="form-label">肿瘤标志物</label>
+                        <input type="text" id="tumor_marker" name="tumor_marker" 
+                               class="form-control" placeholder="例如：CEA: 5.2 ng/mL">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="rna_marker" class="form-label">
+                            RNA标志物 
+                            <span style="display: inline-block; background: linear-gradient(135deg, #4361ee, #7209b7); color: white; font-size: 0.65rem; padding: 2px 8px; border-radius: 20px; margin-left: 8px;">新</span>
+                        </label>
+                        <input type="text" id="rna_marker" name="rna_marker" 
+                               class="form-control" placeholder="例如：miR-21: 2.5倍上调, lncRNA-MALAT1: 高表达">
+                        <div class="form-text">循环RNA标志物表达水平，用于早期癌症风险评估</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="gene_mutation" class="form-label">基因突变情况</label>
+                        <input type="text" id="gene_mutation" name="gene_mutation" 
+                               class="form-control" placeholder="例如：EGFR L858R突变">
+                    </div>
+                </div>
+                
+                <!-- 其他信息 -->
+                <div class="form-group">
+                    <h4 style="color: var(--primary-color); margin: 2rem 0 1.5rem; padding-bottom: 0.5rem; border-bottom: 2px solid #f0f0f0;">
+                        <i class="fas fa-info-circle"></i> 其他信息
+                    </h4>
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label for="diet_habits" class="form-label">饮食习惯</label>
+                        <textarea id="diet_habits" name="diet_habits" 
+                                  class="form-control" rows="3" placeholder="请描述您的饮食习惯，例如：高脂肪、低纤维、均衡饮食等"></textarea>
+                    </div>
+                    
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label for="symptoms" class="form-label">症状描述</label>
+                        <textarea id="symptoms" name="symptoms" 
+                                  class="form-control" rows="3" placeholder="请描述您目前的症状（如有），例如：咳嗽、胸痛、疲劳等"></textarea>
+                    </div>
+                </div>
+                
+                <!-- 表单操作 -->
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-chart-bar"></i> 提交并生成报告
+                    </button>
+                    <button type="reset" class="btn btn-secondary">
+                        <i class="fas fa-redo"></i> 重置表单
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- 服务说明 - 优化后与整体风格一致 -->
+<div class="service-features-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">为什么选择我们</h2>
+            <p class="section-subtitle">专业、安全、智能的健康数据分析服务</p>
+        </div>
+        
+        <div class="service-features-grid">
+            <div class="service-feature-card">
+                <div class="service-feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>智能分析</h3>
+                <p>基于人工智能算法，结合多维度健康数据，为您提供精准的风险评估和个性化建议</p>
+                <div class="feature-tag">AI驱动</div>
+            </div>
+            
+            <div class="service-feature-card">
+                <div class="service-feature-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h3>详细报告</h3>
+                <p>生成专业的健康分析报告，包含风险等级、健康评分、推荐检查项目等完整内容</p>
+                <div class="feature-tag">专业全面</div>
+            </div>
+            
+            <div class="service-feature-card">
+                <div class="service-feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>隐私保护</h3>
+                <p>数据加密传输，严格保护您的个人信息，确保健康数据安全不外泄</p>
+                <div class="feature-tag">安全可靠</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 免责声明 - 优化后 -->
+<div class="disclaimer-section">
+    <div class="container">
+        <div class="disclaimer-card">
+            <div class="disclaimer-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="disclaimer-content">
+                <strong>重要提示：</strong> 本系统为健康管理工具，分析结果仅供参考，不能替代专业医生的诊断。如有健康问题，请及时就医。
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.disclaimer {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 16px 20px;
+    border-radius: 12px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.disclaimer i {
+    color: #ffc107;
+    font-size: 20px;
+    margin-top: 2px;
+}
+
+.disclaimer div {
+    flex: 1;
+    font-size: 0.85rem;
+    color: #856404;
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid #e0e0e0;
+}
+
+.btn-submit {
+    background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+    color: white;
+    padding: 1rem 2.5rem;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-submit:hover, .btn-secondary:hover {
+    transform: translateY(-2px);
+}
+</style>
+
+<script>
+document.getElementById('healthDataForm').addEventListener('submit', function(e) {
+    const name = document.getElementById('patient_name').value.trim();
+    const age = document.getElementById('age').value;
+    const gender = document.getElementById('gender').value;
+    
+    if (!name || !age || !gender) {
+        e.preventDefault();
+        alert('请填写所有必填项（姓名、年龄、性别）');
+        return;
+    }
+    
+    const submitBtn = this.querySelector('.btn-submit');
+    submitBtn.innerHTML = '<div class="loading-spinner"></div> 生成报告中...';
+    submitBtn.disabled = true;
+});
+</script>
+{% endblock %}

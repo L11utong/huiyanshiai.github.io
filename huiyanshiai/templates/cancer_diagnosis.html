@@ -1,0 +1,1310 @@
+{% extends "base.html" %}
+
+{% block title %}AI癌症诊断 - 智能医学影像分析{% endblock %}
+
+{% block content %}
+<!-- 页面头部 - 与RNA页面风格一致 -->
+<section class="cancer-diagnosis-hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    AI癌症诊断<br>
+                    <span style="color: #4cc9f0;">智能影像 · 精准分析</span>
+                </h1>
+                <p class="hero-subtitle">
+                    基于深度学习的医学影像分析系统，上传CT/MRI/PET-CT影像，<br>
+                    快速识别异常特征，提供辅助诊断参考。
+                </p>
+                <div class="hero-actions">
+                    <a href="#upload-section" class="btn btn-primary btn-lg">
+                        <i class="fas fa-upload"></i> 上传影像
+                    </a>
+                    <a href="#info-section" class="btn btn-outline-white btn-lg">
+                        <i class="fas fa-microscope"></i> 技术原理
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                         alt="AI医学影像分析">
+                    <div class="image-overlay"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 技术优势卡片 -->
+<section class="advantages-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">核心技术优势</h2>
+            <p class="section-subtitle">深度学习 + 医学影像分析，助力精准诊断</p>
+        </div>
+        
+        <div class="advantages-grid">
+            <div class="advantage-card">
+                <div class="advantage-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>深度学习模型</h3>
+                <p>基于VGG16/U-Net等先进神经网络架构，经过数万例临床影像训练</p>
+            </div>
+            
+            <div class="advantage-card">
+                <div class="advantage-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>高准确率</h3>
+                <p>肺癌分类准确率达85%以上，肿瘤分割精度达90%以上</p>
+            </div>
+            
+            <div class="advantage-card">
+                <div class="advantage-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3>快速诊断</h3>
+                <p>平均10秒内完成影像分析，快速获取诊断结果</p>
+            </div>
+            
+            <div class="advantage-card">
+                <div class="advantage-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>隐私保护</h3>
+                <p>影像数据加密传输，诊断完成后可选择删除</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 支持影像类型 -->
+<section class="imaging-types-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">支持影像类型</h2>
+            <p class="section-subtitle">多模态医学影像兼容</p>
+        </div>
+        
+        <div class="types-grid">
+            <div class="type-card">
+                <div class="type-icon">
+                    <i class="fas fa-lungs"></i>
+                </div>
+                <h4>肺部CT</h4>
+                <p>肺结节检测与良恶性分析</p>
+            </div>
+            <div class="type-card">
+                <div class="type-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h4>胸部X光</h4>
+                <p>肺部异常阴影识别</p>
+            </div>
+            <div class="type-card">
+                <div class="type-icon">
+                    <i class="fas fa-magnet"></i>
+                </div>
+                <h4>MRI影像</h4>
+                <p>软组织肿瘤分析</p>
+            </div>
+            <div class="type-card">
+                <div class="type-icon">
+                    <i class="fas fa-microscope"></i>
+                </div>
+                <h4>PET-CT</h4>
+                <p>代谢异常区域识别</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== 上传诊断区域 - 核心功能 ========== -->
+<section class="diagnosis-section" id="upload-section">
+    <div class="container">
+        <div class="diagnosis-card">
+            <div class="diagnosis-header">
+                <h3><i class="fas fa-cloud-upload-alt"></i> 上传医学影像</h3>
+                <p>支持 JPG、PNG、DICOM 格式，文件大小不超过16MB</p>
+            </div>
+            
+            <div class="diagnosis-body">
+                <!-- 上传区域 -->
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h4>点击或拖拽上传影像</h4>
+                    <p class="text-muted">支持 JPG、PNG、BMP、DICOM 格式，最大 16MB</p>
+                    <button type="button" class="btn btn-primary" id="selectFileBtn">
+                        <i class="fas fa-folder-open"></i> 选择文件
+                    </button>
+                    <input type="file" id="fileInput" class="file-input" accept="image/jpeg,image/png,image/jpg,image/bmp">
+                </div>
+                
+                <!-- 图片预览区域 -->
+                <div class="preview-area" id="previewArea" style="display: none;">
+                    <div class="preview-header">
+                        <span class="preview-title">影像预览</span>
+                        <button type="button" class="preview-clear" id="clearImageBtn">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="preview-image">
+                        <img id="previewImage" alt="影像预览">
+                    </div>
+                </div>
+                
+                <!-- 患者信息表单 -->
+                <div class="patient-info" id="patientInfo" style="display: none;">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>患者姓名 <span class="required">*</span></label>
+                            <input type="text" class="form-control" id="patientName" placeholder="请输入患者姓名">
+                        </div>
+                        <div class="form-group">
+                            <label>年龄</label>
+                            <input type="number" class="form-control" id="patientAge" placeholder="可选" min="0" max="120">
+                        </div>
+                        <div class="form-group">
+                            <label>性别</label>
+                            <select class="form-control" id="patientGender">
+                                <option value="">请选择</option>
+                                <option value="男">男</option>
+                                <option value="女">女</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>影像类型</label>
+                            <select class="form-control" id="imageType">
+                                <option value="CT">CT影像</option>
+                                <option value="MRI">MRI影像</option>
+                                <option value="X光">X光影像</option>
+                                <option value="其他">其他</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn-submit" id="analyzeBtn">
+                            <i class="fas fa-microscope"></i> 开始分析
+                        </button>
+                        <button type="button" class="btn-secondary" id="resetBtn">
+                            <i class="fas fa-eraser"></i> 重置
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== 诊断结果区域 ========== -->
+<section class="result-section" id="resultSection" style="display: none;">
+    <div class="container">
+        <div class="result-card">
+            <div class="result-header">
+                <h3><i class="fas fa-chart-pie"></i> 诊断结果</h3>
+                <button type="button" class="result-close" id="closeResultBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="result-body" id="resultContent">
+                <!-- 动态内容 -->
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 技术原理说明 -->
+<section class="tech-section" id="info-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">技术原理</h2>
+            <p class="section-subtitle">了解AI如何辅助医学影像诊断</p>
+        </div>
+        
+        <div class="tech-grid">
+            <div class="tech-card">
+                <div class="tech-icon">
+                    <i class="fas fa-microchip"></i>
+                </div>
+                <h3>VGG16分类模型</h3>
+                <p>基于ImageNet预训练的深度卷积神经网络，提取影像特征，进行二分类判断（良性/恶性）。</p>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon">
+                    <i class="fas fa-shapes"></i>
+                </div>
+                <h3>U-Net分割模型</h3>
+                <p>编码器-解码器架构，精确定位肿瘤区域，生成像素级分割掩码。</p>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h3>置信度评估</h3>
+                <p>Softmax输出概率分布，提供诊断置信度，辅助临床决策。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 免责声明 -->
+<div class="container mb-5">
+    <div class="disclaimer">
+        <i class="fas fa-exclamation-triangle"></i>
+        <div>
+            <strong>重要提示：</strong> 本系统为AI辅助诊断工具，诊断结果仅供参考，不能替代专业医生的诊断。如有健康问题，请及时就医。
+        </div>
+    </div>
+</div>
+
+<style>
+/* ========== AI癌症诊断页面样式 ========== */
+
+/* 英雄区域 */
+.cancer-diagnosis-hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: white;
+    padding: 80px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.cancer-diagnosis-hero .hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.cancer-diagnosis-hero .hero-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.cancer-diagnosis-hero .hero-subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.btn-outline-white {
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+}
+
+.btn-outline-white:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: white;
+}
+
+/* 技术优势 */
+.advantages-section {
+    padding: 80px 0;
+    background: #ffffff;
+}
+
+.advantages-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.advantage-card {
+    text-align: center;
+    padding: 32px 24px;
+    background: #f8fafc;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.advantage-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+.advantage-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #4361ee10 0%, #7209b710 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.advantage-icon i {
+    font-size: 28px;
+    color: #4361ee;
+}
+
+.advantage-card h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.advantage-card p {
+    color: #6c757d;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* 支持影像类型 */
+.imaging-types-section {
+    padding: 80px 0;
+    background: #f8fafc;
+}
+
+.types-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.type-card {
+    text-align: center;
+    padding: 32px 20px;
+    background: white;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+}
+
+.type-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+}
+
+.type-icon {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, #4361ee10 0%, #7209b710 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+}
+
+.type-icon i {
+    font-size: 24px;
+    color: #4361ee;
+}
+
+.type-card h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.type-card p {
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+/* 诊断卡片 */
+.diagnosis-section {
+    padding: 80px 0;
+    background: #ffffff;
+}
+
+.diagnosis-card {
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.diagnosis-header {
+    padding: 28px 32px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: white;
+    text-align: center;
+}
+
+.diagnosis-header h3 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+.diagnosis-header p {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+.diagnosis-body {
+    padding: 40px;
+}
+
+/* 上传区域 */
+.upload-area {
+    border: 2px dashed #cbd5e1;
+    border-radius: 20px;
+    padding: 48px 32px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #f8fafc;
+    margin-bottom: 24px;
+}
+
+.upload-area:hover {
+    border-color: #4361ee;
+    background: rgba(67, 97, 238, 0.03);
+}
+
+.upload-icon i {
+    font-size: 48px;
+    color: #4361ee;
+    margin-bottom: 16px;
+}
+
+.upload-area h4 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+    color: #1a1a2e;
+}
+
+.upload-area p {
+    margin-bottom: 20px;
+}
+
+.file-input {
+    display: none;
+}
+
+/* 预览区域 */
+.preview-area {
+    background: #f8fafc;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.preview-title {
+    font-weight: 600;
+    color: #1a1a2e;
+}
+
+.preview-clear {
+    background: none;
+    border: none;
+    color: #6c757d;
+    cursor: pointer;
+    font-size: 18px;
+    transition: color 0.3s;
+}
+
+.preview-clear:hover {
+    color: #f72585;
+}
+
+.preview-image {
+    text-align: center;
+}
+
+.preview-image img {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* 患者信息表单 */
+.patient-info {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 24px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #1a1a2e;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #4361ee;
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+}
+
+.required {
+    color: #f72585;
+}
+
+.form-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+}
+
+.btn-submit {
+    padding: 12px 32px;
+    background: linear-gradient(135deg, #4361ee 0%, #7209b7 100%);
+    color: white;
+    border: none;
+    border-radius: 40px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
+}
+
+.btn-secondary {
+    padding: 12px 32px;
+    background: #f1f5f9;
+    color: #1a1a2e;
+    border: none;
+    border-radius: 40px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+    background: #e2e8f0;
+}
+
+/* 结果区域 */
+.result-section {
+    padding: 0 0 80px 0;
+}
+
+.result-card {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 28px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: white;
+}
+
+.result-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.result-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.result-close:hover {
+    opacity: 1;
+}
+
+.result-body {
+    padding: 32px;
+}
+
+/* 结果内容样式 */
+.result-content {
+    text-align: center;
+}
+
+.result-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 36px;
+}
+
+.result-icon.malignant {
+    background: rgba(247, 37, 133, 0.1);
+    color: #f72585;
+}
+
+.result-icon.benign {
+    background: rgba(255, 193, 7, 0.1);
+    color: #ffc107;
+}
+
+.result-icon.normal {
+    background: rgba(76, 201, 240, 0.1);
+    color: #4cc9f0;
+}
+
+.result-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.result-confidence {
+    font-size: 1rem;
+    color: #6c757d;
+    margin-bottom: 20px;
+}
+
+.confidence-bar {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+.confidence-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4361ee, #7209b7);
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.result-message {
+    background: #f8fafc;
+    padding: 16px 20px;
+    border-radius: 12px;
+    text-align: left;
+    margin-bottom: 24px;
+}
+
+.result-message i {
+    color: #4361ee;
+    margin-right: 8px;
+}
+
+.probabilities {
+    text-align: left;
+    margin-bottom: 24px;
+}
+
+.probabilities h4 {
+    font-size: 1rem;
+    margin-bottom: 16px;
+}
+
+.prob-item {
+    margin-bottom: 12px;
+}
+
+.prob-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+}
+
+.prob-bar {
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.prob-fill {
+    height: 100%;
+    border-radius: 3px;
+}
+
+.prob-fill.malignant { background: #f72585; }
+.prob-fill.benign { background: #ffc107; }
+.prob-fill.normal { background: #4cc9f0; }
+
+.suggestions {
+    background: linear-gradient(135deg, #4361ee 0%, #7209b7 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 16px;
+    text-align: left;
+    margin-bottom: 24px;
+}
+
+.suggestions h4 {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.suggestions ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.suggestions li {
+    margin-bottom: 6px;
+}
+
+.result-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+}
+
+/* 技术原理 */
+.tech-section {
+    padding: 80px 0;
+    background: #f8fafc;
+}
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.tech-card {
+    text-align: center;
+    padding: 32px 24px;
+    background: white;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.tech-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+}
+
+.tech-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #4361ee10 0%, #7209b710 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.tech-icon i {
+    font-size: 28px;
+    color: #4361ee;
+}
+
+.tech-card h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.tech-card p {
+    font-size: 0.85rem;
+    color: #6c757d;
+    line-height: 1.5;
+}
+
+/* 免责声明 */
+.disclaimer {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 16px 20px;
+    border-radius: 12px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.disclaimer i {
+    color: #ffc107;
+    font-size: 20px;
+    margin-top: 2px;
+}
+
+.disclaimer div {
+    flex: 1;
+    font-size: 0.85rem;
+    color: #856404;
+}
+
+/* 加载动画 */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.loading-content {
+    text-align: center;
+    color: white;
+}
+
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 16px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* 响应式 */
+@media (max-width: 1024px) {
+    .advantages-grid,
+    .types-grid,
+    .tech-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .cancer-diagnosis-hero .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .advantages-grid,
+    .types-grid,
+    .tech-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .btn-submit,
+    .btn-secondary {
+        width: 100%;
+    }
+    
+    .diagnosis-body {
+        padding: 24px;
+    }
+    
+    .result-actions {
+        flex-direction: column;
+    }
+}
+</style>
+
+<script>
+// DOM 元素
+const uploadArea = document.getElementById('uploadArea');
+const fileInput = document.getElementById('fileInput');
+const selectFileBtn = document.getElementById('selectFileBtn');
+const previewArea = document.getElementById('previewArea');
+const previewImage = document.getElementById('previewImage');
+const clearImageBtn = document.getElementById('clearImageBtn');
+const patientInfo = document.getElementById('patientInfo');
+const analyzeBtn = document.getElementById('analyzeBtn');
+const resetBtn = document.getElementById('resetBtn');
+const resultSection = document.getElementById('resultSection');
+const resultContent = document.getElementById('resultContent');
+const closeResultBtn = document.getElementById('closeResultBtn');
+
+let selectedFile = null;
+
+// 初始化事件监听
+document.addEventListener('DOMContentLoaded', function() {
+    initEventListeners();
+});
+
+function initEventListeners() {
+    if (selectFileBtn) {
+        selectFileBtn.addEventListener('click', () => fileInput.click());
+    }
+    
+    if (fileInput) {
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) {
+                handleFileSelect(e.target.files[0]);
+            }
+        });
+    }
+    
+    if (clearImageBtn) {
+        clearImageBtn.addEventListener('click', clearImage);
+    }
+    
+    if (resetBtn) {
+        resetBtn.addEventListener('click', resetForm);
+    }
+    
+    if (analyzeBtn) {
+        analyzeBtn.addEventListener('click', analyzeImage);
+    }
+    
+    if (closeResultBtn) {
+        closeResultBtn.addEventListener('click', () => {
+            resultSection.style.display = 'none';
+        });
+    }
+    
+    // 拖拽上传
+    if (uploadArea) {
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('drag-over');
+        });
+        
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('drag-over');
+        });
+        
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('drag-over');
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                handleFileSelect(e.dataTransfer.files[0]);
+            }
+        });
+    }
+}
+
+function handleFileSelect(file) {
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/bmp'];
+    if (!allowedTypes.includes(file.type)) {
+        showError('不支持的文件格式，请上传 JPG、PNG 或 BMP 格式的图片');
+        return;
+    }
+    
+    if (file.size > 16 * 1024 * 1024) {
+        showError('文件大小不能超过16MB');
+        return;
+    }
+    
+    selectedFile = file;
+    
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        previewImage.src = e.target.result;
+        previewArea.style.display = 'block';
+        patientInfo.style.display = 'block';
+        uploadArea.style.opacity = '0.5';
+        uploadArea.style.pointerEvents = 'none';
+    };
+    reader.readAsDataURL(file);
+}
+
+function clearImage() {
+    selectedFile = null;
+    fileInput.value = '';
+    previewArea.style.display = 'none';
+    patientInfo.style.display = 'none';
+    resultSection.style.display = 'none';
+    uploadArea.style.opacity = '1';
+    uploadArea.style.pointerEvents = 'auto';
+}
+
+function resetForm() {
+    clearImage();
+    document.getElementById('patientName').value = '';
+    document.getElementById('patientAge').value = '';
+    document.getElementById('patientGender').value = '';
+    document.getElementById('imageType').value = 'CT';
+}
+
+function analyzeImage() {
+    if (!selectedFile) {
+        showError('请先选择要分析的图片');
+        return;
+    }
+    
+    const patientName = document.getElementById('patientName').value.trim();
+    if (!patientName) {
+        showError('请输入患者姓名');
+        document.getElementById('patientName').focus();
+        return;
+    }
+    
+    showLoading();
+    
+    const formData = new FormData();
+    formData.append('image', selectedFile);
+    formData.append('patient_name', patientName);
+    formData.append('patient_age', document.getElementById('patientAge').value);
+    formData.append('patient_gender', document.getElementById('patientGender').value);
+    formData.append('image_type', document.getElementById('imageType').value);
+    
+    fetch('/cancer_diagnosis/predict', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        hideLoading();
+        
+        if (data.success) {
+            displayResult(data);
+            resultSection.style.display = 'block';
+            resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+            showError(data.error || '分析失败，请重试');
+        }
+    })
+    .catch(error => {
+        hideLoading();
+        showError('网络错误：' + error.message);
+    });
+}
+
+function displayResult(data) {
+    let resultClass = '';
+    let resultIcon = '';
+    let resultTitle = '';
+    
+    switch(data.result) {
+        case '恶性肿瘤':
+            resultClass = 'malignant';
+            resultIcon = 'fas fa-exclamation-triangle';
+            resultTitle = '恶性肿瘤';
+            break;
+        case '良性肿瘤':
+            resultClass = 'benign';
+            resultIcon = 'fas fa-chart-line';
+            resultTitle = '良性肿瘤';
+            break;
+        default:
+            resultClass = 'normal';
+            resultIcon = 'fas fa-check-circle';
+            resultTitle = '正常组织';
+    }
+    
+    // 生成概率分布HTML
+    let probabilitiesHtml = '';
+    if (data.probabilities) {
+        const items = [
+            { name: '恶性肿瘤', key: '恶性肿瘤', class: 'malignant' },
+            { name: '良性肿瘤', key: '良性肿瘤', class: 'benign' },
+            { name: '正常组织', key: '正常组织', class: 'normal' }
+        ];
+        
+        for (const item of items) {
+            const prob = data.probabilities[item.key] || 0;
+            probabilitiesHtml += `
+                <div class="prob-item">
+                    <div class="prob-label">
+                        <span>${item.name}</span>
+                        <span>${prob.toFixed(1)}%</span>
+                    </div>
+                    <div class="prob-bar">
+                        <div class="prob-fill ${item.class}" style="width: ${prob}%;"></div>
+                    </div>
+                </div>
+            `;
+        }
+    }
+    
+    // 生成建议
+    let suggestionsHtml = '';
+    if (data.result === '恶性肿瘤') {
+        suggestionsHtml = `
+            <li>请立即前往正规医院进行详细检查和确诊</li>
+            <li>建议进行病理活检确认诊断</li>
+            <li>咨询肿瘤专科医生制定治疗方案</li>
+            <li>保持良好心态，积极配合治疗</li>
+        `;
+    } else if (data.result === '良性肿瘤') {
+        suggestionsHtml = `
+            <li>建议定期复查，监测变化</li>
+            <li>保持健康的生活习惯</li>
+            <li>如有不适及时就医</li>
+            <li>每年进行一次健康体检</li>
+        `;
+    } else {
+        suggestionsHtml = `
+            <li>保持健康的生活方式</li>
+            <li>定期进行健康体检</li>
+            <li>注意身体变化，如有异常及时就医</li>
+            <li>均衡饮食，适度运动</li>
+        `;
+    }
+    
+    resultContent.innerHTML = `
+        <div class="result-content">
+            <div class="result-icon ${resultClass}">
+                <i class="${resultIcon}"></i>
+            </div>
+            <div class="result-title">${resultTitle}</div>
+            <div class="result-confidence">置信度: ${data.confidence}%</div>
+            <div class="confidence-bar">
+                <div class="confidence-fill" style="width: ${data.confidence}%;"></div>
+            </div>
+            
+            <div class="result-message">
+                <i class="fas fa-info-circle"></i> ${data.message}
+            </div>
+            
+            <div class="probabilities">
+                <h4>概率分布</h4>
+                ${probabilitiesHtml}
+            </div>
+            
+            <div class="suggestions">
+                <h4><i class="fas fa-lightbulb"></i> 健康建议</h4>
+                <ul>${suggestionsHtml}</ul>
+            </div>
+            
+            <div class="result-actions">
+                <button type="button" class="btn-secondary" onclick="resetAndNew()">
+                    <i class="fas fa-plus"></i> 新诊断
+                </button>
+                <button type="button" class="btn-submit" onclick="downloadReport()">
+                    <i class="fas fa-download"></i> 下载报告
+                </button>
+            </div>
+        </div>
+    `;
+    
+    window.currentResult = data;
+    window.currentPatientName = document.getElementById('patientName').value;
+}
+
+function resetAndNew() {
+    resetForm();
+    resultSection.style.display = 'none';
+    window.currentResult = null;
+}
+
+function downloadReport() {
+    if (!window.currentResult) return;
+    
+    const data = window.currentResult;
+    const patientName = window.currentPatientName || '匿名';
+    const now = new Date();
+    const reportDate = now.toLocaleString('zh-CN');
+    
+    const reportContent = `慧眼识癌 - AI癌症诊断报告
+========================================
+
+生成时间：${reportDate}
+
+【患者信息】
+姓名：${patientName}
+
+【诊断结果】
+结果：${data.result}
+置信度：${data.confidence}%
+
+【概率分布】
+良性肿瘤：${data.probabilities['良性肿瘤']}%
+恶性肿瘤：${data.probabilities['恶性肿瘤']}%
+正常组织：${data.probabilities['正常组织']}%
+
+【分析说明】
+${data.message}
+
+========================================
+免责声明：本报告由AI辅助生成，仅供参考，
+不能替代专业医生的诊断。如有疑问，请咨询专业医生。
+========================================`;
+
+    const blob = new Blob([reportContent], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `diagnosis_${patientName}_${now.getTime()}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+}
+
+function showLoading() {
+    const overlay = document.createElement('div');
+    overlay.id = 'loadingOverlay';
+    overlay.className = 'loading-overlay';
+    overlay.innerHTML = `
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h4>AI正在分析中...</h4>
+            <p>正在进行深度学习模型推理，请稍候</p>
+        </div>
+    `;
+    document.body.appendChild(overlay);
+}
+
+function hideLoading() {
+    const overlay = document.getElementById('loadingOverlay');
+    if (overlay) overlay.remove();
+}
+
+function showError(message) {
+    const flashContainer = document.querySelector('.flash-messages');
+    if (flashContainer) {
+        const flash = document.createElement('div');
+        flash.className = 'flash-message flash-error';
+        flash.innerHTML = `
+            <i class="fas fa-exclamation-circle"></i>
+            ${message}
+            <button class="flash-close" onclick="this.parentElement.remove()">
+                <i class="fas fa-times"></i>
+            </button>
+        `;
+        flashContainer.appendChild(flash);
+        setTimeout(() => flash.remove(), 5000);
+    }
+}
+</script>
+{% endblock %}

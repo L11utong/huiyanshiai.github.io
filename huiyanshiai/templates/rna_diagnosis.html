@@ -1,0 +1,1001 @@
+{% extends "base.html" %}
+
+{% block title %}RNA液体活检诊断 - 慧眼识癌{% endblock %}
+
+{% block content %}
+<!-- 页面头部 -->
+<section class="rna-diagnosis-header">
+    <div class="container">
+        <div class="header-content">
+            <h1><i class="fas fa-dna"></i> RNA液体活检诊断</h1>
+            <p>基于循环RNA表达水平的癌症风险评估，精准、无创、早期发现</p>
+            <div class="header-features">
+                <span><i class="fas fa-check-circle"></i> 多癌种覆盖</span>
+                <span><i class="fas fa-check-circle"></i> 精准定量分析</span>
+                <span><i class="fas fa-check-circle"></i> AI智能评估</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 诊断表单 -->
+<section class="diagnosis-form-section">
+    <div class="container">
+        <div class="form-card">
+            <div class="card-header">
+                <h3><i class="fas fa-edit"></i> RNA检测数据录入</h3>
+                <p>请填写您的RNA检测数据，系统将基于AI模型评估各癌种风险</p>
+            </div>
+            
+            <form id="rnaDiagnosisForm" class="diagnosis-form">
+                <!-- 患者基本信息 -->
+                <div class="form-section">
+                    <h4><i class="fas fa-user"></i> 基本信息</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>姓名 <span class="required">*</span></label>
+                            <input type="text" id="patientName" class="form-control" required placeholder="请输入姓名">
+                        </div>
+                        <div class="form-group">
+                            <label>年龄</label>
+                            <input type="number" id="patientAge" class="form-control" placeholder="请输入年龄">
+                        </div>
+                        <div class="form-group">
+                            <label>性别</label>
+                            <select id="patientGender" class="form-control">
+                                <option value="">请选择</option>
+                                <option value="男">男</option>
+                                <option value="女">女</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- RNA检测数据 -->
+                <div class="form-section">
+                    <h4><i class="fas fa-chart-line"></i> RNA标志物检测数据</h4>
+                    <p class="section-note">请填写各癌种相关RNA标志物的表达水平（相对定量值，参考范围0.1-10.0）</p>
+                    
+                    <!-- 肺癌相关 -->
+                    <div class="cancer-group">
+                        <div class="cancer-group-header">
+                            <i class="fas fa-lungs"></i>
+                            <h5>肺癌相关RNA标志物</h5>
+                        </div>
+                        <div class="markers-grid">
+                            <div class="marker-item">
+                                <label>miR-21 (微小RNA-21)</label>
+                                <input type="number" step="0.01" id="mir21" class="form-control" placeholder="正常参考值: 1.0 ± 0.3" value="1.0">
+                                <span class="reference">正常范围: 0.7-1.3</span>
+                            </div>
+                            <div class="marker-item">
+                                <label>miR-155 (微小RNA-155)</label>
+                                <input type="number" step="0.01" id="mir155" class="form-control" placeholder="正常参考值: 1.0 ± 0.4" value="1.0">
+                                <span class="reference">正常范围: 0.6-1.4</span>
+                            </div>
+                            <div class="marker-item">
+                                <label>MALAT1 (转移相关肺腺癌转录本1)</label>
+                                <input type="number" step="0.01" id="malat1" class="form-control" placeholder="正常参考值: 1.0 ± 0.3" value="1.0">
+                                <span class="reference">正常范围: 0.7-1.3</span>
+                            </div>
+                            <div class="marker-item">
+                                <label>XIST (X失活特异转录本)</label>
+                                <input type="number" step="0.01" id="xist" class="form-control" placeholder="正常参考值: 1.0 ± 0.4" value="1.0">
+                                <span class="reference">正常范围: 0.6-1.4</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 结直肠癌相关 -->
+                    <div class="cancer-group">
+                        <div class="cancer-group-header">
+                            <i class="fas fa-hand-holding-heart"></i>
+                            <h5>结直肠癌相关RNA标志物</h5>
+                        </div>
+                        <div class="markers-grid">
+                            <div class="marker-item">
+                                <label>miR-92a (微小RNA-92a)</label>
+                                <input type="number" step="0.01" id="mir92a" class="form-control" placeholder="正常参考值: 1.0 ± 0.5" value="1.0">
+                                <span class="reference">正常范围: 0.5-1.5</span>
+                            </div>
+                            <div class="marker-item">
+                                <label>miR-21 (微小RNA-21)</label>
+                                <input type="number" step="0.01" id="mir21Colon" class="form-control" placeholder="正常参考值: 1.0 ± 0.3" value="1.0">
+                                <span class="reference">正常范围: 0.7-1.3</span>
+                            </div>
+                            <div class="marker-item">
+                                <label>CCAT1 (结肠癌相关转录本1)</label>
+                                <input type="number" step="0.01" id="ccat1" class="form-control" placeholder="正常参考值: 1.0 ± 0.4" value="1.0">
+                                <span class="reference">正常范围: 0.6-1.4</span>
+                            </div>
+                            <div class="marker-item">
+                                <label>H19 (长链非编码RNA H19)</label>
+                                <input type="number" step="0.01" id="h19" class="form-control" placeholder="正常参考值: 1.0 ± 0.5" value="1.0">
+                                <span class="reference">正常范围: 0.5-1.5</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 乳腺癌相关 -->
+                    <div class="cancer-group">
+                        <div class="cancer-group-header">
+                            <i class="fas fa-female"></i>
+                            <h5>乳腺癌相关RNA标志物</h5>
+                        </div>
+                        <div class="markers-grid">
+                            <div class="marker-item">
+                                <label>miR-21 (微小RNA-21)</label>
+                                <input type="number" step="0.01" id="mir21Breast" class="form-control" placeholder="正常参考值: 1.0 ± 0.3" value="1.0">
+                                <span class="reference">正常范围: 0.7-1.3</span>
+                            </div>
+                            <div class="marker-item">
+                                <label>miR-155 (微小RNA-155)</label>
+                                <input type="number" step="0.01" id="mir155Breast" class="form-control" placeholder="正常参考值: 1.0 ± 0.4" value="1.0">
+                                <span class="reference">正常范围: 0.6-1.4</span>
+                            </div>
+                            <div class="marker-item">
+                                <label>HOTAIR (HOX转录反义RNA)</label>
+                                <input type="number" step="0.01" id="hotair" class="form-control" placeholder="正常参考值: 1.0 ± 0.5" value="1.0">
+                                <span class="reference">正常范围: 0.5-1.5</span>
+                            </div>
+                            <div class="marker-item">
+                                <label>GAS5 (生长停滞特异性转录本5)</label>
+                                <input type="number" step="0.01" id="gas5" class="form-control" placeholder="正常参考值: 1.0 ± 0.3" value="1.0">
+                                <span class="reference">正常范围: 0.7-1.3</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 肝癌相关 -->
+                    <div class="cancer-group">
+                        <div class="cancer-group-header">
+                            <i class="fas fa-liver"></i>
+                            <h5>肝癌相关RNA标志物</h5>
+                        </div>
+                        <div class="markers-grid">
+                            <div class="marker-item">
+                                <label>miR-21 (微小RNA-21)</label>
+                                <input type="number" step="0.01" id="mir21Liver" class="form-control" placeholder="正常参考值: 1.0 ± 0.3" value="1.0">
+                                <span class="reference">正常范围: 0.7-1.3</span>
+                            </div>
+                            <div class="marker-item">
+                                <label>miR-122 (微小RNA-122)</label>
+                                <input type="number" step="0.01" id="mir122" class="form-control" placeholder="正常参考值: 1.0 ± 0.4" value="1.0">
+                                <span class="reference">正常范围: 0.6-1.4</span>
+                            </div>
+                            <div class="marker-item">
+                                <label>HULC (肝癌高表达长链非编码RNA)</label>
+                                <input type="number" step="0.01" id="hulc" class="form-control" placeholder="正常参考值: 1.0 ± 0.5" value="1.0">
+                                <span class="reference">正常范围: 0.5-1.5</span>
+                            </div>
+                            <div class="marker-item">
+                                <label>MALAT1 (转移相关肺腺癌转录本1)</label>
+                                <input type="number" step="0.01" id="malat1Liver" class="form-control" placeholder="正常参考值: 1.0 ± 0.3" value="1.0">
+                                <span class="reference">正常范围: 0.7-1.3</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 胃癌相关 -->
+                    <div class="cancer-group">
+                        <div class="cancer-group-header">
+                            <i class="fas fa-stomach"></i>
+                            <h5>胃癌相关RNA标志物</h5>
+                        </div>
+                        <div class="markers-grid">
+                            <div class="marker-item">
+                                <label>miR-21 (微小RNA-21)</label>
+                                <input type="number" step="0.01" id="mir21Gastric" class="form-control" placeholder="正常参考值: 1.0 ± 0.3" value="1.0">
+                                <span class="reference">正常范围: 0.7-1.3</span>
+                            </div>
+                            <div class="marker-item">
+                                <label>miR-106a (微小RNA-106a)</label>
+                                <input type="number" step="0.01" id="mir106a" class="form-control" placeholder="正常参考值: 1.0 ± 0.4" value="1.0">
+                                <span class="reference">正常范围: 0.6-1.4</span>
+                            </div>
+                            <div class="marker-item">
+                                <label>HOTAIR (HOX转录反义RNA)</label>
+                                <input type="number" step="0.01" id="hotairGastric" class="form-control" placeholder="正常参考值: 1.0 ± 0.5" value="1.0">
+                                <span class="reference">正常范围: 0.5-1.5</span>
+                            </div>
+                            <div class="marker-item">
+                                <label>GAS5 (生长停滞特异性转录本5)</label>
+                                <input type="number" step="0.01" id="gas5Gastric" class="form-control" placeholder="正常参考值: 1.0 ± 0.3" value="1.0">
+                                <span class="reference">正常范围: 0.7-1.3</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 食管癌相关 -->
+                    <div class="cancer-group">
+                        <div class="cancer-group-header">
+                            <i class="fas fa-utensils"></i>
+                            <h5>食管癌相关RNA标志物</h5>
+                        </div>
+                        <div class="markers-grid">
+                            <div class="marker-item">
+                                <label>miR-21 (微小RNA-21)</label>
+                                <input type="number" step="0.01" id="mir21Esophagus" class="form-control" placeholder="正常参考值: 1.0 ± 0.3" value="1.0">
+                                <span class="reference">正常范围: 0.7-1.3</span>
+                            </div>
+                            <div class="marker-item">
+                                <label>miR-375 (微小RNA-375)</label>
+                                <input type="number" step="0.01" id="mir375" class="form-control" placeholder="正常参考值: 1.0 ± 0.4" value="1.0">
+                                <span class="reference">正常范围: 0.6-1.4</span>
+                            </div>
+                            <div class="marker-item">
+                                <label>MALAT1 (转移相关肺腺癌转录本1)</label>
+                                <input type="number" step="0.01" id="malat1Esophagus" class="form-control" placeholder="正常参考值: 1.0 ± 0.3" value="1.0">
+                                <span class="reference">正常范围: 0.7-1.3</span>
+                            </div>
+                            <div class="marker-item">
+                                <label>HOTAIR (HOX转录反义RNA)</label>
+                                <input type="number" step="0.01" id="hotairEsophagus" class="form-control" placeholder="正常参考值: 1.0 ± 0.5" value="1.0">
+                                <span class="reference">正常范围: 0.5-1.5</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 表单操作 -->
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-microscope"></i> 开始诊断
+                    </button>
+                    <button type="reset" class="btn-secondary">
+                        <i class="fas fa-redo"></i> 重置数据
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- 诊断结果区域 -->
+<section id="resultSection" class="result-section" style="display: none;">
+    <div class="container">
+        <div class="result-card">
+            <div class="result-header">
+                <h3><i class="fas fa-chart-pie"></i> RNA液体活检诊断报告</h3>
+                <button type="button" class="result-close" onclick="closeResult()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="result-body" id="resultContent">
+                <!-- 动态内容 -->
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* ========== RNA诊断页面样式 ========== */
+.rna-diagnosis-header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: white;
+    padding: 60px 0;
+    text-align: center;
+}
+
+.rna-diagnosis-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+}
+
+.rna-diagnosis-header p {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-bottom: 24px;
+}
+
+.header-features {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.header-features span {
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header-features i {
+    color: #4cc9f0;
+}
+
+/* 表单区域 */
+.diagnosis-form-section {
+    padding: 60px 0;
+    background: #f8fafc;
+}
+
+.form-card {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.card-header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: white;
+    padding: 28px 32px;
+    text-align: center;
+}
+
+.card-header h3 {
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+}
+
+.card-header p {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+.diagnosis-form {
+    padding: 32px;
+}
+
+.form-section {
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.form-section h4 {
+    color: #4361ee;
+    font-size: 1rem;
+    margin-bottom: 16px;
+}
+
+.section-note {
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin-bottom: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    font-size: 0.85rem;
+}
+
+.required {
+    color: #f72585;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #4361ee;
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+}
+
+/* 癌种分组 */
+.cancer-group {
+    margin-bottom: 28px;
+    padding: 16px;
+    background: #f8fafc;
+    border-radius: 16px;
+}
+
+.cancer-group-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.cancer-group-header i {
+    font-size: 1.2rem;
+    color: #4361ee;
+}
+
+.cancer-group-header h5 {
+    font-size: 0.95rem;
+    margin: 0;
+    color: #1a1a2e;
+}
+
+.markers-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.marker-item label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.marker-item .form-control {
+    font-size: 0.85rem;
+    padding: 8px 12px;
+}
+
+.marker-item .reference {
+    display: block;
+    font-size: 0.7rem;
+    color: #6c757d;
+    margin-top: 4px;
+}
+
+/* 结果区域 */
+.result-section {
+    padding: 0 0 60px 0;
+    background: #f8fafc;
+}
+
+.result-card {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 28px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: white;
+}
+
+.result-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.result-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0.7;
+}
+
+.result-close:hover {
+    opacity: 1;
+}
+
+.result-body {
+    padding: 32px;
+}
+
+/* 结果内容样式 */
+.risk-summary {
+    margin-bottom: 24px;
+}
+
+.overall-risk {
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #f8fafc, #ffffff);
+    border-radius: 16px;
+    margin-bottom: 24px;
+}
+
+.overall-risk h4 {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-bottom: 8px;
+}
+
+.risk-score {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #1a1a2e;
+}
+
+.cancer-risk-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.cancer-risk-item {
+    background: #f8fafc;
+    border-radius: 16px;
+    padding: 16px;
+    transition: all 0.3s;
+}
+
+.cancer-risk-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.cancer-risk-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.cancer-risk-header i {
+    font-size: 1.5rem;
+}
+
+.cancer-risk-header .cancer-name {
+    font-size: 1rem;
+    font-weight: 600;
+    flex: 1;
+}
+
+.risk-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.risk-badge.low {
+    background: #d4edda;
+    color: #155724;
+}
+
+.risk-badge.medium {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.risk-badge.high {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.risk-bar {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.risk-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.risk-fill.low { background: #28a745; }
+.risk-fill.medium { background: #ffc107; }
+.risk-fill.high { background: #dc3545; }
+
+.risk-percent {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: right;
+}
+
+.recommendations {
+    background: #e8f0fe;
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 24px;
+}
+
+.recommendations h4 {
+    font-size: 1rem;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.recommendations ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.recommendations li {
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    color: #4a5568;
+}
+
+.form-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+.btn-submit {
+    padding: 12px 32px;
+    background: linear-gradient(135deg, #4361ee, #7209b7);
+    color: white;
+    border: none;
+    border-radius: 40px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
+}
+
+.btn-secondary {
+    padding: 12px 32px;
+    background: #f1f5f9;
+    color: #1a1a2e;
+    border: none;
+    border-radius: 40px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+    background: #e2e8f0;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    
+    .markers-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .diagnosis-form {
+        padding: 20px;
+    }
+    
+    .rna-diagnosis-header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .header-features {
+        gap: 15px;
+    }
+}
+</style>
+
+<script>
+// RNA标志物权重配置
+const biomarkerWeights = {
+    // 肺癌相关
+    lung: {
+        mir21: 0.35,
+        mir155: 0.25,
+        malat1: 0.25,
+        xist: 0.15
+    },
+    // 结直肠癌相关
+    colorectal: {
+        mir92a: 0.35,
+        mir21: 0.25,
+        ccat1: 0.25,
+        h19: 0.15
+    },
+    // 乳腺癌相关
+    breast: {
+        mir21: 0.30,
+        mir155: 0.25,
+        hotair: 0.25,
+        gas5: 0.20
+    },
+    // 肝癌相关
+    liver: {
+        mir21: 0.30,
+        mir122: 0.30,
+        hulc: 0.25,
+        malat1: 0.15
+    },
+    // 胃癌相关
+    gastric: {
+        mir21: 0.35,
+        mir106a: 0.25,
+        hotair: 0.25,
+        gas5: 0.15
+    },
+    // 食管癌相关
+    esophagus: {
+        mir21: 0.30,
+        mir375: 0.30,
+        malat1: 0.25,
+        hotair: 0.15
+    }
+};
+
+// 计算单个癌种风险
+function calculateCancerRisk(biomarkers, weights, normalValues) {
+    let weightedScore = 0;
+    let totalWeight = 0;
+    let count = 0;
+    
+    for (const [key, value] of Object.entries(biomarkers)) {
+        const weight = weights[key] || 0.25;
+        const normal = normalValues[key] || 1.0;
+        // 计算偏离度（使用对数尺度使结果更平滑）
+        let deviation = Math.abs(Math.log2(value / normal));
+        // 限制最大偏离度
+        deviation = Math.min(deviation, 2.0);
+        // 计算贡献分数
+        const contribution = deviation * weight * 50;
+        weightedScore += contribution;
+        totalWeight += weight;
+        count++;
+    }
+    
+    // 计算最终风险分数 (0-100)
+    let riskScore = (weightedScore / totalWeight);
+    riskScore = Math.min(100, Math.max(0, riskScore));
+    
+    // 确定风险等级
+    let riskLevel = 'low';
+    if (riskScore >= 60) riskLevel = 'high';
+    else if (riskScore >= 30) riskLevel = 'medium';
+    
+    return { score: Math.round(riskScore), level: riskLevel };
+}
+
+// 获取表单数据
+function getBiomarkerValues() {
+    return {
+        // 肺癌
+        lung: {
+            mir21: parseFloat(document.getElementById('mir21')?.value) || 1.0,
+            mir155: parseFloat(document.getElementById('mir155')?.value) || 1.0,
+            malat1: parseFloat(document.getElementById('malat1')?.value) || 1.0,
+            xist: parseFloat(document.getElementById('xist')?.value) || 1.0
+        },
+        // 结直肠癌
+        colorectal: {
+            mir92a: parseFloat(document.getElementById('mir92a')?.value) || 1.0,
+            mir21: parseFloat(document.getElementById('mir21Colon')?.value) || 1.0,
+            ccat1: parseFloat(document.getElementById('ccat1')?.value) || 1.0,
+            h19: parseFloat(document.getElementById('h19')?.value) || 1.0
+        },
+        // 乳腺癌
+        breast: {
+            mir21: parseFloat(document.getElementById('mir21Breast')?.value) || 1.0,
+            mir155: parseFloat(document.getElementById('mir155Breast')?.value) || 1.0,
+            hotair: parseFloat(document.getElementById('hotair')?.value) || 1.0,
+            gas5: parseFloat(document.getElementById('gas5')?.value) || 1.0
+        },
+        // 肝癌
+        liver: {
+            mir21: parseFloat(document.getElementById('mir21Liver')?.value) || 1.0,
+            mir122: parseFloat(document.getElementById('mir122')?.value) || 1.0,
+            hulc: parseFloat(document.getElementById('hulc')?.value) || 1.0,
+            malat1: parseFloat(document.getElementById('malat1Liver')?.value) || 1.0
+        },
+        // 胃癌
+        gastric: {
+            mir21: parseFloat(document.getElementById('mir21Gastric')?.value) || 1.0,
+            mir106a: parseFloat(document.getElementById('mir106a')?.value) || 1.0,
+            hotair: parseFloat(document.getElementById('hotairGastric')?.value) || 1.0,
+            gas5: parseFloat(document.getElementById('gas5Gastric')?.value) || 1.0
+        },
+        // 食管癌
+        esophagus: {
+            mir21: parseFloat(document.getElementById('mir21Esophagus')?.value) || 1.0,
+            mir375: parseFloat(document.getElementById('mir375')?.value) || 1.0,
+            malat1: parseFloat(document.getElementById('malat1Esophagus')?.value) || 1.0,
+            hotair: parseFloat(document.getElementById('hotairEsophagus')?.value) || 1.0
+        }
+    };
+}
+
+// 正常参考值
+const normalValues = {
+    mir21: 1.0,
+    mir155: 1.0,
+    malat1: 1.0,
+    xist: 1.0,
+    mir92a: 1.0,
+    ccat1: 1.0,
+    h19: 1.0,
+    hotair: 1.0,
+    gas5: 1.0,
+    mir122: 1.0,
+    hulc: 1.0,
+    mir106a: 1.0,
+    mir375: 1.0
+};
+
+// 癌种配置
+const cancers = [
+    { id: 'lung', name: '肺癌', icon: 'fas fa-lungs', color: '#4361ee' },
+    { id: 'colorectal', name: '结直肠癌', icon: 'fas fa-hand-holding-heart', color: '#2ecc71' },
+    { id: 'breast', name: '乳腺癌', icon: 'fas fa-female', color: '#f72585' },
+    { id: 'liver', name: '肝癌', icon: 'fas fa-liver', color: '#ffc107' },
+    { id: 'gastric', name: '胃癌', icon: 'fas fa-stomach', color: '#e67e22' },
+    { id: 'esophagus', name: '食管癌', icon: 'fas fa-utensils', color: '#1abc9c' }
+];
+
+// 表单提交
+document.getElementById('rnaDiagnosisForm')?.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const patientName = document.getElementById('patientName')?.value.trim();
+    if (!patientName) {
+        alert('请填写患者姓名');
+        return;
+    }
+    
+    // 获取所有RNA数据
+    const biomarkers = getBiomarkerValues();
+    
+    // 计算各癌种风险
+    const results = [];
+    for (const cancer of cancers) {
+        const weights = biomarkerWeights[cancer.id];
+        const risk = calculateCancerRisk(biomarkers[cancer.id], weights, normalValues);
+        results.push({
+            ...cancer,
+            riskScore: risk.score,
+            riskLevel: risk.level
+        });
+    }
+    
+    // 计算总体风险评分
+    const totalScore = results.reduce((sum, r) => sum + r.riskScore, 0) / results.length;
+    
+    // 显示结果
+    displayResults(results, totalScore, patientName);
+    
+    // 滚动到结果区域
+    document.getElementById('resultSection').style.display = 'block';
+    document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+function displayResults(results, totalScore, patientName) {
+    const resultContent = document.getElementById('resultContent');
+    
+    // 生成各癌种风险HTML
+    let cancerRisksHtml = '';
+    for (const result of results) {
+        let riskClass = 'low';
+        let riskText = '低风险';
+        if (result.riskLevel === 'high') {
+            riskClass = 'high';
+            riskText = '高风险';
+        } else if (result.riskLevel === 'medium') {
+            riskClass = 'medium';
+            riskText = '中风险';
+        }
+        
+        cancerRisksHtml += `
+            <div class="cancer-risk-item">
+                <div class="cancer-risk-header">
+                    <i class="${result.icon}" style="color: ${result.color}"></i>
+                    <span class="cancer-name">${result.name}</span>
+                    <span class="risk-badge ${riskClass}">${riskText}</span>
+                </div>
+                <div class="risk-bar">
+                    <div class="risk-fill ${riskClass}" style="width: ${result.riskScore}%;"></div>
+                </div>
+                <div class="risk-percent">风险概率: ${result.riskScore}%</div>
+            </div>
+        `;
+    }
+    
+    // 整体风险等级
+    let overallRiskClass = 'low';
+    let overallRiskText = '低风险';
+    if (totalScore >= 60) {
+        overallRiskClass = 'high';
+        overallRiskText = '高风险';
+    } else if (totalScore >= 30) {
+        overallRiskClass = 'medium';
+        overallRiskText = '中风险';
+    }
+    
+    // 生成建议
+    let recommendations = '';
+    const highRisks = results.filter(r => r.riskLevel === 'high');
+    const mediumRisks = results.filter(r => r.riskLevel === 'medium');
+    
+    if (highRisks.length > 0) {
+        recommendations = `
+            <li><strong>⚠️ 高风险警示：</strong>检测到${highRisks.map(r => r.name).join('、')}风险显著升高，建议立即前往专科门诊进行进一步检查。</li>
+            <li>建议7天内完成临床影像学检查（CT、MRI、内镜等）</li>
+            <li>建议进行组织病理活检以确认诊断</li>
+            <li>请携带本报告咨询肿瘤专科医生</li>
+        `;
+        if (mediumRisks.length > 0) {
+            recommendations += `<li><strong>📋 中风险提示：</strong>${mediumRisks.map(r => r.name).join('、')}风险中等，建议3-6个月后复查RNA标志物。</li>`;
+        }
+    } else if (mediumRisks.length > 0) {
+        recommendations = `
+            <li><strong>📋 中风险提示：</strong>检测到${mediumRisks.map(r => r.name).join('、')}风险中等，建议定期监测。</li>
+            <li>建议6个月内进行相关影像学检查</li>
+            <li>建议改善生活方式，戒烟限酒，均衡饮食</li>
+            <li>建议6个月后复查RNA标志物，监测变化趋势</li>
+        `;
+    } else {
+        recommendations = `
+            <li><strong>✅ 低风险提示：</strong>所有检测癌种风险均在正常范围内。</li>
+            <li>建议保持健康生活方式，定期进行健康体检</li>
+            <li>建议1年后进行常规筛查，持续关注健康状况</li>
+            <li>如有不适症状，请及时就医</li>
+        `;
+    }
+    
+    resultContent.innerHTML = `
+        <div class="risk-summary">
+            <div class="overall-risk">
+                <h4>综合风险评估</h4>
+                <div class="risk-score">${Math.round(totalScore)}%</div>
+                <span class="risk-badge ${overallRiskClass}" style="margin-top: 10px; display: inline-block;">${overallRiskText}</span>
+            </div>
+            
+            <div class="cancer-risk-list">
+                ${cancerRisksHtml}
+            </div>
+            
+            <div class="recommendations">
+                <h4><i class="fas fa-lightbulb"></i> 健康建议</h4>
+                <ul>
+                    ${recommendations}
+                </ul>
+            </div>
+            
+            <div class="disclaimer" style="margin-top: 20px; padding: 16px; background: #fef9e6; border-radius: 12px; border-left: 4px solid #ffc107;">
+                <div style="display: flex; gap: 12px;">
+                    <i class="fas fa-exclamation-triangle" style="color: #ffc107;"></i>
+                    <div style="font-size: 0.8rem; color: #856404;">
+                        <strong>免责声明：</strong> 本诊断基于RNA标志物检测数据，通过AI模型计算得出风险概率，仅供健康管理参考，不能替代专业医疗诊断。如有疑问，请咨询专业医生。
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function closeResult() {
+    document.getElementById('resultSection').style.display = 'none';
+}
+
+// 重置表单时重置所有输入框
+document.querySelector('.btn-secondary')?.addEventListener('click', function() {
+    setTimeout(() => {
+        document.getElementById('resultSection').style.display = 'none';
+    }, 100);
+});
+</script>
+{% endblock %}

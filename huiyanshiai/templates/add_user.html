@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}{{ '编辑用户' if user else '添加用户' }} - 用户管理{% endblock %}
+
+{% block content %}
+<!-- 页面头部 -->
+<section class="user-management-header">
+    <div class="container">
+        <h1>{{ '编辑用户信息' if user else '添加新用户' }}</h1>
+        <p>{{ '修改用户的基本信息和联系方式' if user else '创建新的用户账户' }}</p>
+    </div>
+</section>
+
+<!-- 表单区域 -->
+<section class="user-management-section">
+    <div class="container">
+        <div class="form-container" style="max-width: 600px; margin: 0 auto;">
+            <div class="form-header" style="background: linear-gradient(45deg, var(--primary-color), var(--accent-color)); 
+                                          color: white; padding: 2rem; border-radius: 15px 15px 0 0; text-align: center;">
+                <h2 style="margin: 0; font-size: 1.5rem;">
+                    <i class="fas fa-user-edit"></i>
+                    {{ '编辑用户' if user else '创建用户' }}
+                </h2>
+            </div>
+            
+            <div class="form-body" style="background: white; padding: 3rem; border-radius: 0 0 15px 15px; box-shadow: var(--shadow);">
+                <form method="POST" action="{{ url_for('edit_user', user_id=user.id) if user else url_for('add_user') }}" 
+                      id="userForm" novalidate>
+                    
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label for="name" class="form-label" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">
+                            <i class="fas fa-user"></i> 姓名 *
+                        </label>
+                        <input type="text" id="name" name="name" 
+                               class="form-control" style="width: 100%; padding: 0.875rem 1rem; border: 2px solid #e0e0e0; border-radius: 10px;"
+                               value="{{ user.name if user else '' }}" required
+                               placeholder="请输入用户姓名">
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label for="email" class="form-label" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">
+                            <i class="fas fa-envelope"></i> 邮箱地址 *
+                        </label>
+                        <input type="email" id="email" name="email" 
+                               class="form-control" style="width: 100%; padding: 0.875rem 1rem; border: 2px solid #e0e0e0; border-radius: 10px;"
+                               value="{{ user.email if user else '' }}" required
+                               placeholder="请输入有效的邮箱地址">
+                        <small style="color: var(--gray-color); font-size: 0.85rem; display: block; margin-top: 0.25rem;">
+                            将作为用户的登录账号
+                        </small>
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 2rem;">
+                        <label for="age" class="form-label" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">
+                            <i class="fas fa-birthday-cake"></i> 年龄
+                        </label>
+                        <input type="number" id="age" name="age" 
+                               class="form-control" style="width: 100%; padding: 0.875rem 1rem; border: 2px solid #e0e0e0; border-radius: 10px;"
+                               value="{{ user.age if user else '' }}" 
+                               min="0" max="120"
+                               placeholder="请输入用户年龄（可选）">
+                    </div>
+                    
+                    <div class="form-actions" style="display: flex; gap: 1rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #e0e0e0;">
+                        <button type="submit" class="btn-submit" style="background: linear-gradient(45deg, var(--primary-color), var(--accent-color)); 
+                                                               color: white; padding: 1rem 2.5rem; border: none; border-radius: 50px; 
+                                                               font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-save"></i> {{ '保存修改' if user else '创建用户' }}
+                        </button>
+                        <a href="{{ url_for('user_management') }}" class="btn btn-secondary" style="background: transparent; color: var(--primary-color); 
+                                                                  border: 2px solid var(--primary-color); padding: 1rem 2rem; border-radius: 50px; 
+                                                                  text-decoration: none; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-arrow-left"></i> 返回列表
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('userForm').addEventListener('submit', function(e) {
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const age = document.getElementById('age').value;
+    
+    let isValid = true;
+    
+    // 验证姓名
+    if (!name) {
+        showError('请输入用户姓名');
+        document.getElementById('name').focus();
+        isValid = false;
+    }
+    
+    // 验证邮箱
+    if (!email) {
+        showError('请输入邮箱地址');
+        document.getElementById('email').focus();
+        isValid = false;
+    } else if (!isValidEmail(email)) {
+        showError('请输入有效的邮箱地址');
+        document.getElementById('email').focus();
+        isValid = false;
+    }
+    
+    // 验证年龄
+    if (age && (age < 0 || age > 120)) {
+        showError('年龄必须在0-120岁之间');
+        document.getElementById('age').focus();
+        isValid = false;
+    }
+    
+    if (!isValid) {
+        e.preventDefault();
+    } else {
+        // 显示提交中的加载状态
+        const submitBtn = this.querySelector('.btn-submit');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<div class="loading-spinner"></div> 处理中...';
+        submitBtn.disabled = true;
+        
+        // 如果提交失败，恢复按钮状态
+        this.addEventListener('ajax:error', function() {
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        });
+    }
+});
+
+function isValidEmail(email) {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(email);
+}
+
+function showError(message) {
+    const flash = document.createElement('div');
+    flash.className = 'flash-message flash-error';
+    flash.innerHTML = `
+        <i class="fas fa-exclamation-circle"></i>
+        ${message}
+        <button class="flash-close" onclick="this.parentElement.remove()">
+            <i class="fas fa-times"></i>
+        </button>
+    `;
+    
+    document.querySelector('.flash-messages')?.appendChild(flash);
+    setTimeout(() => flash.remove(), 5000);
+}
+</script>
+{% endblock %}

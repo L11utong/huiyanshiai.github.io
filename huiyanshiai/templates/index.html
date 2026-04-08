@@ -1,0 +1,900 @@
+{% extends "base.html" %}
+
+{% block title %}慧眼识癌 - 癌症风险综合预测平台{% endblock %}
+
+{% block content %}
+<!-- 英雄区域 - 保持原有设计 -->
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    慧眼识癌<br>
+                    <span style="color: #4361ee;">预见健康未来</span>
+                </h1>
+                <p class="hero-subtitle">
+                    基于人工智能和大数据技术，为您提供专业的健康风险评估和个性化建议。
+                    支持影像AI诊断与RNA液体活检双技术路线，实现癌症早期筛查与健康管理。
+                </p>
+                <div class="hero-actions">
+                    <a href="{{ url_for('data_analysis') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-rocket"></i> 立即开始分析
+                    </a>
+                    <a href="{{ url_for('rna_screening') }}" class="btn btn-success btn-lg">
+                        <i class="fas fa-droplet"></i> RNA液体活检
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                         alt="健康数据分析">
+                    <div class="image-overlay"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 核心技术双引擎 - 保持原有设计 -->
+<section class="features-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">核心技术双引擎</h2>
+            <p class="section-subtitle">
+                影像AI诊断 + RNA液体活检，双重技术保障
+            </p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-microscope"></i>
+                </div>
+                <h3>影像AI诊断</h3>
+                <p>基于深度学习的医学影像分析，上传CT/MRI图片，快速识别异常特征。</p>
+                <a href="{{ url_for('cancer_diagnosis') }}" class="btn btn-outline-primary">
+                    立即体验 <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-droplet"></i>
+                </div>
+                <h3>RNA液体活检</h3>
+                <p>通过外周血/尿液检测循环RNA，实现多癌种早期风险评估，无创便捷。</p>
+                <a href="{{ url_for('rna_screening') }}" class="btn btn-outline-primary">
+                    立即体验 <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 社区健康服务 - 优化排版 -->
+<section class="community-service-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">社区健康服务</h2>
+            <p class="section-subtitle">将先进技术下沉到基层，构建"筛查+管理"一体化服务体系</p>
+        </div>
+        
+        <div class="service-grid">
+            <div class="service-item">
+                <div class="service-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h3>社区合作</h3>
+                <p>与街道办、社区卫生服务中心签约，设立癌症早筛健康服务点</p>
+                <a href="{{ url_for('community_dashboard') }}" class="service-link">
+                    了解详情 <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-icon">
+                    <i class="fas fa-address-card"></i>
+                </div>
+                <h3>居民健康档案</h3>
+                <p>为每位居民建立长期健康档案，连续监测风险变化</p>
+                <a href="{{ url_for('community_residents') }}" class="service-link">
+                    查看档案 <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <h3>筛查活动</h3>
+                <p>定期组织社区癌症早筛公益日，现场采样、科普答疑</p>
+                <a href="{{ url_for('community_events') }}" class="service-link">
+                    活动安排 <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3>随访管理</h3>
+                <p>对高风险人群进行定期随访，协助预约医院进一步检查</p>
+                <a href="#" class="service-link">
+                    了解更多 <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 统计数据 - 优化排版 -->
+<section class="stats-modern-section">
+    <div class="container">
+        <div class="stats-wrapper">
+            <div class="stat-block">
+                <div class="stat-number" id="statUsers">1,258</div>
+                <div class="stat-label">服务居民数</div>
+                <div class="stat-trend up">
+                    <i class="fas fa-arrow-up"></i> 较上月增长12%
+                </div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-block">
+                <div class="stat-number" id="statScreenings">4,937</div>
+                <div class="stat-label">筛查服务次数</div>
+                <div class="stat-trend up">
+                    <i class="fas fa-arrow-up"></i> 较上月增长8%
+                </div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-block">
+                <div class="stat-number" id="statHighRisk">127</div>
+                <div class="stat-label">高风险预警</div>
+                <div class="stat-trend down">
+                    <i class="fas fa-arrow-down"></i> 较上月下降5%
+                </div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-block">
+                <div class="stat-number" id="statCommunities">8</div>
+                <div class="stat-label">合作社区/企业</div>
+                <div class="stat-trend up">
+                    <i class="fas fa-arrow-up"></i> 新增2家
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 服务流程 - 重新设计 -->
+<section class="process-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">服务流程</h2>
+            <p class="section-subtitle">从科普宣传到健康管理，全程贴心服务</p>
+        </div>
+        
+        <div class="process-timeline">
+            <div class="process-step">
+                <div class="step-marker">
+                    <span class="step-number">01</span>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step-content">
+                    <div class="step-icon">
+                        <i class="fas fa-chalkboard-user"></i>
+                    </div>
+                    <h3>科普宣传</h3>
+                    <p>社区讲座、线上科普、健康咨询</p>
+                </div>
+            </div>
+            
+            <div class="process-step">
+                <div class="step-marker">
+                    <span class="step-number">02</span>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step-content">
+                    <div class="step-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>预约登记</h3>
+                    <p>线上/线下预约，信息采集</p>
+                </div>
+            </div>
+            
+            <div class="process-step">
+                <div class="step-marker">
+                    <span class="step-number">03</span>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step-content">
+                    <div class="step-icon">
+                        <i class="fas fa-syringe"></i>
+                    </div>
+                    <h3>现场采样</h3>
+                    <p>外周血/尿液样本采集</p>
+                </div>
+            </div>
+            
+            <div class="process-step">
+                <div class="step-marker">
+                    <span class="step-number">04</span>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step-content">
+                    <div class="step-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>实验室检测</h3>
+                    <p>RNA提取 + 高通量测序分析</p>
+                </div>
+            </div>
+            
+            <div class="process-step">
+                <div class="step-marker">
+                    <span class="step-number">05</span>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step-content">
+                    <div class="step-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>报告解读</h3>
+                    <p>风险评估 + 个性化健康建议</p>
+                </div>
+            </div>
+            
+            <div class="process-step">
+                <div class="step-marker">
+                    <span class="step-number">06</span>
+                </div>
+                <div class="step-content">
+                    <div class="step-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>随访管理</h3>
+                    <p>长期健康追踪、复筛提醒</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 多癌种覆盖 - 重新设计 -->
+<section class="cancer-coverage-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">多癌种覆盖</h2>
+            <p class="section-subtitle">一次筛查，评估多种癌症风险</p>
+        </div>
+        
+        <div class="coverage-grid">
+            <div class="coverage-card">
+                <div class="coverage-icon">
+                    <i class="fas fa-lungs"></i>
+                </div>
+                <div class="coverage-info">
+                    <h3>肺癌</h3>
+                    <div class="coverage-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">85%</span>
+                            <span class="stat-name">灵敏度</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">92%</span>
+                            <span class="stat-name">特异性</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="coverage-progress">
+                    <div class="progress-bar" style="width: 85%"></div>
+                </div>
+            </div>
+            
+            <div class="coverage-card">
+                <div class="coverage-icon">
+                    <i class="fas fa-hand-holding-heart"></i>
+                </div>
+                <div class="coverage-info">
+                    <h3>结直肠癌</h3>
+                    <div class="coverage-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">83%</span>
+                            <span class="stat-name">灵敏度</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">90%</span>
+                            <span class="stat-name">特异性</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="coverage-progress">
+                    <div class="progress-bar" style="width: 83%"></div>
+                </div>
+            </div>
+            
+            <div class="coverage-card">
+                <div class="coverage-icon">
+                    <i class="fas fa-female"></i>
+                </div>
+                <div class="coverage-info">
+                    <h3>乳腺癌</h3>
+                    <div class="coverage-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">88%</span>
+                            <span class="stat-name">灵敏度</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">94%</span>
+                            <span class="stat-name">特异性</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="coverage-progress">
+                    <div class="progress-bar" style="width: 88%"></div>
+                </div>
+            </div>
+            
+            <div class="coverage-card">
+                <div class="coverage-icon">
+                    <i class="fas fa-liver"></i>
+                </div>
+                <div class="coverage-info">
+                    <h3>肝癌</h3>
+                    <div class="coverage-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">82%</span>
+                            <span class="stat-name">灵敏度</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">89%</span>
+                            <span class="stat-name">特异性</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="coverage-progress">
+                    <div class="progress-bar" style="width: 82%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!--合作伙伴 - 重新设计
+<section class="partners-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">合作伙伴</h2>
+            <p class="section-subtitle">携手共建健康社区，共创美好未来</p>
+        </div>
+        
+        <div class="partners-grid">
+            <div class="partner-card">
+                <div class="partner-logo">
+                    <i class="fas fa-hospital-user"></i>
+                </div>
+                <div class="partner-info">
+                    <h4>朝阳区社区卫生服务中心</h4>
+                    <p>战略合作单位</p>
+                </div>
+            </div>
+            
+            <div class="partner-card">
+                <div class="partner-logo">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="partner-info">
+                    <h4>某某科技园区</h4>
+                    <p>企业健康合作伙伴</p>
+                </div>
+            </div>
+            
+            <div class="partner-card">
+                <div class="partner-logo">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <div class="partner-info">
+                    <h4>某某企业员工体检中心</h4>
+                    <p>体检服务合作商</p>
+                </div>
+            </div>
+            
+            <div class="partner-card">
+                <div class="partner-logo">
+                    <i class="fas fa-clinic-medical"></i>
+                </div>
+                <div class="partner-info">
+                    <h4>某某专科医院</h4>
+                    <p>临床合作单位</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+-->
+<!-- CTA区域 - 保持原有设计 -->
+<section class="cta-section">
+    <div class="cta-content">
+        <h2>准备好开始您的健康之旅了吗？</h2>
+        <p>选择影像AI诊断或RNA液体活检，获取专业的健康风险评估和个性化建议。<br>预防胜于治疗，从了解自己开始。</p>
+        <div class="hero-actions justify-content-center">
+            <a href="{{ url_for('cancer_diagnosis') }}" class="btn btn-white btn-lg">
+                <i class="fas fa-microscope"></i> 影像AI诊断
+            </a>
+            <a href="{{ url_for('rna_screening') }}" class="btn btn-outline-white btn-lg">
+                <i class="fas fa-droplet"></i> RNA液体活检
+            </a>
+        </div>
+    </div>
+</section>
+
+<style>
+/* ========== 社区健康服务模块 ========== */
+.community-service-section {
+    padding: 80px 0;
+    background: #ffffff;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.service-item {
+    text-align: center;
+    padding: 32px 24px;
+    background: #f8fafc;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.service-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    background: #ffffff;
+}
+
+.service-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #4361ee 0%, #7209b7 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.service-icon i {
+    font-size: 28px;
+    color: white;
+}
+
+.service-item h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #1a1a2e;
+}
+
+.service-item p {
+    color: #6c757d;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.service-link {
+    color: #4361ee;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+}
+
+.service-link:hover {
+    color: #7209b7;
+    gap: 8px;
+}
+
+.service-link i {
+    transition: transform 0.3s;
+}
+
+.service-link:hover i {
+    transform: translateX(4px);
+}
+
+/* ========== 统计数据模块 ========== */
+.stats-modern-section {
+    padding: 60px 0;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: white;
+}
+
+.stats-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.stat-block {
+    text-align: center;
+    flex: 1;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #fff 0%, #a8b5ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-bottom: 8px;
+}
+
+.stat-trend {
+    font-size: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 20px;
+}
+
+.stat-trend.up {
+    background: rgba(76, 201, 240, 0.2);
+    color: #4cc9f0;
+}
+
+.stat-trend.down {
+    background: rgba(247, 37, 133, 0.2);
+    color: #f72585;
+}
+
+.stat-divider {
+    width: 1px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* ========== 服务流程模块 ========== */
+.process-section {
+    padding: 80px 0;
+    background: #f8fafc;
+}
+
+.process-timeline {
+    max-width: 1000px;
+    margin: 50px auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    position: relative;
+}
+
+.process-timeline::before {
+    content: '';
+    position: absolute;
+    top: 40px;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: linear-gradient(90deg, #4361ee, #7209b7, #4361ee);
+    opacity: 0.3;
+}
+
+.process-step {
+    flex: 1;
+    min-width: 120px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.step-marker {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.step-number {
+    display: inline-block;
+    width: 48px;
+    height: 48px;
+    background: white;
+    border: 2px solid #4361ee;
+    border-radius: 50%;
+    line-height: 44px;
+    font-weight: 700;
+    color: #4361ee;
+    font-size: 1rem;
+    background: white;
+}
+
+.process-step.completed .step-number {
+    background: #4361ee;
+    color: white;
+}
+
+.step-content {
+    padding: 0 12px;
+}
+
+.step-icon {
+    width: 56px;
+    height: 56px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.step-icon i {
+    font-size: 24px;
+    color: #4361ee;
+}
+
+.step-content h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #1a1a2e;
+}
+
+.step-content p {
+    font-size: 0.8rem;
+    color: #6c757d;
+    line-height: 1.4;
+}
+
+/* ========== 多癌种覆盖模块 ========== */
+.cancer-coverage-section {
+    padding: 80px 0;
+    background: #ffffff;
+}
+
+.coverage-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.coverage-card {
+    background: #f8fafc;
+    border-radius: 20px;
+    padding: 28px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.coverage-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+    background: #ffffff;
+}
+
+.coverage-icon {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, #4361ee10 0%, #7209b710 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.coverage-icon i {
+    font-size: 28px;
+    color: #4361ee;
+}
+
+.coverage-info h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #1a1a2e;
+}
+
+.coverage-stats {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 16px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-value {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #1a1a2e;
+}
+
+.stat-name {
+    font-size: 0.75rem;
+    color: #6c757d;
+}
+
+.coverage-progress {
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.coverage-progress .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #4361ee, #7209b7);
+    border-radius: 3px;
+}
+
+/* ========== 合作伙伴模块 ========== */
+.partners-section {
+    padding: 80px 0;
+    background: #f8fafc;
+}
+
+.partners-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.partner-card {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.partner-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+}
+
+.partner-logo {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #4361ee10 0%, #7209b710 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+}
+
+.partner-logo i {
+    font-size: 28px;
+    color: #4361ee;
+}
+
+.partner-info h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #1a1a2e;
+}
+
+.partner-info p {
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+/* ========== 响应式设计 ========== */
+@media (max-width: 1024px) {
+    .service-grid,
+    .coverage-grid,
+    .partners-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .process-timeline::before {
+        display: none;
+    }
+    
+    .process-step {
+        flex: 0 0 calc(33.33% - 20px);
+        margin-bottom: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .stats-wrapper {
+        flex-direction: column;
+        gap: 30px;
+    }
+    
+    .stat-divider {
+        width: 80px;
+        height: 1px;
+    }
+    
+    .service-grid,
+    .coverage-grid,
+    .partners-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .process-step {
+        flex: 0 0 100%;
+    }
+    
+    .service-item,
+    .coverage-card,
+    .partner-card {
+        padding: 24px;
+    }
+}
+</style>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+// 动态加载统计数据
+document.addEventListener('DOMContentLoaded', function() {
+    fetch('/api/community/statistics')
+        .then(response => response.json())
+        .then(data => {
+            if (data.total_residents) {
+                document.getElementById('statUsers').innerText = data.total_residents.toLocaleString();
+            }
+            if (data.screening_completed) {
+                document.getElementById('statScreenings').innerText = data.screening_completed.toLocaleString();
+            }
+            if (data.high_risk_count) {
+                document.getElementById('statHighRisk').innerText = data.high_risk_count.toLocaleString();
+            }
+            if (data.communities_count) {
+                document.getElementById('statCommunities').innerText = data.communities_count.toLocaleString();
+            }
+        })
+        .catch(error => console.log('统计数据加载失败:', error));
+    
+    // 数字递增动画
+    animateNumbers();
+});
+
+function animateNumbers() {
+    const numbers = document.querySelectorAll('.stat-number');
+    numbers.forEach(num => {
+        const target = parseInt(num.innerText);
+        let current = 0;
+        const increment = target / 50;
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+                num.innerText = target.toLocaleString();
+                clearInterval(timer);
+            } else {
+                num.innerText = Math.floor(current).toLocaleString();
+            }
+        }, 30);
+    });
+}
+</script>
+{% endblock %}

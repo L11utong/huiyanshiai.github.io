@@ -1,0 +1,763 @@
+{% extends "base.html" %}
+
+{% block title %}用户管理 - 健康数据分析平台{% endblock %}
+
+{% block content %}
+<!-- 页面头部 -->
+<section class="user-management-header">
+    <div class="container">
+        <h1>用户管理</h1>
+        <p>管理平台用户信息，查看用户数据，维护用户账户</p>
+        <div class="hero-actions">
+            <a href="{{ url_for('add_user') }}" class="btn btn-white">
+                <i class="fas fa-user-plus"></i> 添加用户
+            </a>
+            <a href="{{ url_for('index') }}" class="btn btn-outline-white">
+                <i class="fas fa-arrow-left"></i> 返回首页
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- 用户统计卡片 -->
+<div class="user-stats-grid">
+    <div class="user-stat-card">
+        <div class="user-stat-icon">
+            <i class="fas fa-users"></i>
+        </div>
+        <div class="user-stat-number">{{ users|length }}</div>
+        <div class="user-stat-label">总用户数</div>
+    </div>
+    
+    <div class="user-stat-card">
+        <div class="user-stat-icon">
+            <i class="fas fa-user-clock"></i>
+        </div>
+        <div class="user-stat-number">
+            {% if users %}
+                {% set total_age = 0 %}
+                {% set count = 0 %}
+                {% for user in users %}
+                    {% if user.age %}
+                        {% set total_age = total_age + user.age %}
+                        {% set count = count + 1 %}
+                    {% endif %}
+                {% endfor %}
+                {% if count > 0 %}
+                    {{ "%.1f"|format(total_age / count) }}
+                {% else %}
+                    0
+                {% endif %}
+            {% else %}
+                0
+            {% endif %}
+        </div>
+        <div class="user-stat-label">平均年龄</div>
+    </div>
+    
+    <div class="user-stat-card">
+        <div class="user-stat-icon">
+            <i class="fas fa-chart-line"></i>
+        </div>
+        <div class="user-stat-number">
+            {{ users|length }}
+        </div>
+        <div class="user-stat-label">活跃用户</div>
+    </div>
+    
+    <div class="user-stat-card">
+        <div class="user-stat-icon">
+            <i class="fas fa-calendar-alt"></i>
+        </div>
+        <div class="user-stat-number">0</div>
+        <div class="user-stat-label">今日新增</div>
+    </div>
+</div>
+
+<!-- 用户管理区域 -->
+<section class="user-management-section">
+    <div class="container">
+        <div class="user-management-container">
+            <!-- 工具栏 -->
+            <div class="user-toolbar">
+                <div class="toolbar-left">
+                    <div class="user-search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="userSearch" placeholder="搜索用户姓名或邮箱...">
+                    </div>
+                    
+                    <div class="filter-options">
+                        <button class="filter-btn active" data-filter="all">
+                            <i class="fas fa-filter"></i> 全部
+                        </button>
+                        <button class="filter-btn" data-filter="active">
+                            <i class="fas fa-check-circle"></i> 活跃
+                        </button>
+                        <button class="filter-btn" data-filter="recent">
+                            <i class="fas fa-clock"></i> 最近
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="toolbar-right">
+                    <button class="btn btn-primary" onclick="window.location.href='{{ url_for('add_user') }}'">
+                        <i class="fas fa-user-plus"></i> 添加用户
+                    </button>
+                    <button class="btn btn-outline-primary" onclick="refreshUserList()">
+                        <i class="fas fa-sync-alt"></i> 刷新
+                    </button>
+                </div>
+            </div>
+
+            <!-- 用户表格 -->
+            <div class="user-table-container">
+                {% if users %}
+                    <table class="user-table" id="userTable">
+                        <thead>
+                            <tr>
+                                <th style="width: 40px;">
+                                    <input type="checkbox" id="selectAll" class="user-checkbox">
+                                </th>
+                                <th>用户信息</th>
+                                <th>年龄</th>
+                                <th>邮箱</th>
+                                <th>创建时间</th>
+                                <th>状态</th>
+                                <th style="width: 100px;">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in users %}
+                            <tr data-user-id="{{ user.id }}">
+                                <td>
+                                    <input type="checkbox" class="user-checkbox user-select" data-user-id="{{ user.id }}">
+                                </td>
+                                <td>
+                                    <div class="user-info-cell">
+                                        <div class="user-avatar">
+                                            {{ user.name[0] if user.name else 'U' }}
+                                        </div>
+                                        <div class="user-details">
+                                            <span class="user-name">{{ user.name }}</span>
+                                            {% if user.email %}
+                                            <span class="user-email">{{ user.email }}</span>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    {% if user.age %}
+                                        <span class="age-badge">{{ user.age }}</span>
+                                    {% else %}
+                                        <span class="text-muted">未填写</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if user.email %}
+                                        <span class="user-email-cell">{{ user.email }}</span>
+                                    {% else %}
+                                        <span class="text-muted">未填写</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if user.created_at %}
+                                        <span class="text-muted" title="{{ user.created_at.strftime('%Y-%m-%d %H:%M:%S') }}">
+                                            {{ user.created_at.strftime('%Y-%m-%d') }}
+                                        </span>
+                                    {% else %}
+                                        <span class="text-muted">-</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <span class="status-badge status-active">
+                                        <i class="fas fa-circle"></i> 活跃
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="user-actions">
+                                        <a href="{{ url_for('edit_user', user_id=user.id) }}" 
+                                           class="action-btn action-btn-edit"
+                                           title="编辑用户">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <button class="action-btn action-btn-delete" 
+                                                onclick="deleteUser({{ user.id }}, '{{ user.name }}')"
+                                                title="删除用户">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <div class="empty-state">
+                        <i class="fas fa-users-slash"></i>
+                        <h3>暂无用户数据</h3>
+                        <p>还没有用户信息，点击下方按钮添加第一个用户</p>
+                        <a href="{{ url_for('add_user') }}" class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i> 添加用户
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- 批量操作栏 -->
+            <div class="batch-actions" id="batchActions">
+                <div class="batch-selected">
+                    <span id="selectedCount">0</span> 个用户被选中
+                </div>
+                <div class="batch-buttons">
+                    <button class="btn btn-outline-danger btn-sm" onclick="batchDeleteUsers()">
+                        <i class="fas fa-trash"></i> 批量删除
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm" onclick="clearSelection()">
+                        <i class="fas fa-times"></i> 取消选择
+                    </button>
+                </div>
+            </div>
+
+            <!-- 分页控件 -->
+            {% if users %}
+            <div class="user-pagination">
+                <div class="pagination-info">
+                    显示 1-{{ users|length }} 条，共 {{ users|length }} 条
+                </div>
+                <div class="pagination-controls">
+                    <button class="pagination-btn" disabled>
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    
+                    <div class="pagination-numbers">
+                        <span class="page-number active">1</span>
+                    </div>
+                    
+                    <button class="pagination-btn" disabled>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- 快速操作 -->
+<section class="quick-actions-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>快速操作</h2>
+            <p>快速访问常用功能</p>
+        </div>
+        
+        <div class="quick-actions-grid">
+            <div class="quick-action-card" onclick="window.location.href='{{ url_for('add_user') }}'">
+                <div class="quick-action-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h3>添加用户</h3>
+                <p>添加新用户到系统</p>
+                <div class="text-primary">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+            
+            <div class="quick-action-card" onclick="exportUserData()">
+                <div class="quick-action-icon">
+                    <i class="fas fa-download"></i>
+                </div>
+                <h3>导出数据</h3>
+                <p>导出所有用户数据</p>
+                <div class="text-primary">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+            
+            <div class="quick-action-card" onclick="window.location.href='{{ url_for('data_analysis') }}'">
+                <div class="quick-action-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h3>数据分析</h3>
+                <p>查看用户健康数据</p>
+                <div class="text-primary">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+            
+            <div class="quick-action-card" onclick="refreshUserList()">
+                <div class="quick-action-icon">
+                    <i class="fas fa-sync-alt"></i>
+                </div>
+                <h3>刷新列表</h3>
+                <p>更新用户信息</p>
+                <div class="text-primary">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 确认删除模态框 -->
+<div class="modal-overlay" id="deleteConfirmModal" style="display: none;">
+    <div class="modal-content" style="max-width: 500px;">
+        <div class="modal-header">
+            <h3><i class="fas fa-exclamation-triangle"></i> 确认删除</h3>
+            <button class="modal-close" onclick="closeDeleteModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="text-center">
+                <i class="fas fa-trash fa-3x text-danger mb-3"></i>
+                <h4 id="deleteConfirmTitle">确定要删除用户吗？</h4>
+                <p id="deleteConfirmMessage" class="text-muted">此操作不可恢复，请谨慎操作。</p>
+                
+                <div class="mt-4">
+                    <button class="btn btn-danger" onclick="confirmDelete()">
+                        <i class="fas fa-trash"></i> 确认删除
+                    </button>
+                    <button class="btn btn-outline-secondary ml-2" onclick="closeDeleteModal()">
+                        取消
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// 当前选中的用户ID
+let selectedUsers = new Set();
+let currentUserId = null;
+
+// 页面加载完成后初始化
+document.addEventListener('DOMContentLoaded', function() {
+    initUserTable();
+    initSearch();
+    initFilters();
+    initCheckboxes();
+});
+
+// 初始化用户表格
+function initUserTable() {
+    // 添加行悬停效果
+    const rows = document.querySelectorAll('#userTable tbody tr');
+    rows.forEach(row => {
+        row.addEventListener('mouseenter', function() {
+            this.style.backgroundColor = '#f8f9fa';
+        });
+        
+        row.addEventListener('mouseleave', function() {
+            if (!this.classList.contains('selected')) {
+                this.style.backgroundColor = '';
+            }
+        });
+    });
+}
+
+// 初始化搜索功能
+function initSearch() {
+    const searchInput = document.getElementById('userSearch');
+    const table = document.getElementById('userTable');
+    
+    if (!searchInput || !table) return;
+    
+    const rows = table.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+    
+    searchInput.addEventListener('keyup', function() {
+        const searchTerm = this.value.toLowerCase();
+        
+        for (let row of rows) {
+            const name = row.querySelector('.user-name')?.textContent.toLowerCase() || '';
+            const email = row.querySelector('.user-email')?.textContent.toLowerCase() || '';
+            
+            if (name.includes(searchTerm) || email.includes(searchTerm)) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        }
+        
+        updateBatchActions();
+    });
+}
+
+// 初始化筛选功能
+function initFilters() {
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const table = document.getElementById('userTable');
+    
+    if (!filterBtns.length || !table) return;
+    
+    const rows = table.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+    
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            // 移除其他按钮的active类
+            filterBtns.forEach(b => b.classList.remove('active'));
+            // 添加当前按钮的active类
+            this.classList.add('active');
+            
+            const filter = this.dataset.filter;
+            filterUsers(filter);
+        });
+    });
+}
+
+function filterUsers(filter) {
+    const table = document.getElementById('userTable');
+    if (!table) return;
+    
+    const rows = table.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+    const now = new Date();
+    const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+    
+    for (let row of rows) {
+        let show = true;
+        const dateText = row.querySelector('.text-muted')?.textContent || '';
+        
+        switch(filter) {
+            case 'active':
+                // 活跃用户：最近有活动的用户
+                const createdAt = new Date(dateText);
+                show = createdAt >= weekAgo;
+                break;
+                
+            case 'recent':
+                // 最近创建的用户
+                const createdDate = new Date(dateText);
+                show = createdDate >= weekAgo;
+                break;
+                
+            case 'all':
+            default:
+                show = true;
+                break;
+        }
+        
+        row.style.display = show ? '' : 'none';
+    }
+}
+
+// 初始化复选框
+function initCheckboxes() {
+    // 全选/取消全选
+    const selectAll = document.getElementById('selectAll');
+    if (selectAll) {
+        selectAll.addEventListener('change', function() {
+            const checkboxes = document.querySelectorAll('.user-select');
+            const isChecked = this.checked;
+            
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = isChecked;
+                const userId = checkbox.dataset.userId;
+                
+                if (isChecked) {
+                    selectedUsers.add(userId);
+                } else {
+                    selectedUsers.delete(userId);
+                }
+            });
+            
+            updateBatchActions();
+        });
+    }
+    
+    // 单个复选框
+    document.addEventListener('change', function(e) {
+        if (e.target.classList.contains('user-select')) {
+            const userId = e.target.dataset.userId;
+            
+            if (e.target.checked) {
+                selectedUsers.add(userId);
+            } else {
+                selectedUsers.delete(userId);
+                
+                // 如果取消选中，也取消全选
+                const selectAll = document.getElementById('selectAll');
+                if (selectAll) {
+                    selectAll.checked = false;
+                }
+            }
+            
+            updateBatchActions();
+        }
+    });
+}
+
+// 更新批量操作栏
+function updateBatchActions() {
+    const batchActions = document.getElementById('batchActions');
+    const selectedCount = document.getElementById('selectedCount');
+    
+    if (!batchActions || !selectedCount) return;
+    
+    // 获取实际可见的选中的用户数量
+    const visibleSelected = Array.from(document.querySelectorAll('.user-select:checked'))
+        .filter(checkbox => {
+            const row = checkbox.closest('tr');
+            return row && row.style.display !== 'none';
+        }).length;
+    
+    if (visibleSelected > 0) {
+        batchActions.style.display = 'block';
+        selectedCount.textContent = visibleSelected;
+    } else {
+        batchActions.style.display = 'none';
+    }
+}
+
+// 清除选择
+function clearSelection() {
+    const checkboxes = document.querySelectorAll('.user-select:checked');
+    checkboxes.forEach(checkbox => {
+        checkbox.checked = false;
+    });
+    
+    const selectAll = document.getElementById('selectAll');
+    if (selectAll) {
+        selectAll.checked = false;
+    }
+    
+    selectedUsers.clear();
+    updateBatchActions();
+}
+
+// 批量删除用户
+function batchDeleteUsers() {
+    const selectedCount = selectedUsers.size;
+    
+    if (selectedCount === 0) {
+        showError('请先选择要删除的用户');
+        return;
+    }
+    
+    if (!confirm(`确定要删除选中的 ${selectedCount} 个用户吗？此操作不可恢复。`)) {
+        return;
+    }
+    
+    showLoading();
+    
+    // 批量删除请求
+    const promises = Array.from(selectedUsers).map(userId => {
+        return fetch(`/delete_user/${userId}`, {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        }).then(response => response.json());
+    });
+    
+    Promise.all(promises)
+        .then(results => {
+            hideLoading();
+            
+            const successCount = results.filter(r => r.success).length;
+            const errorCount = results.filter(r => !r.success).length;
+            
+            if (errorCount === 0) {
+                showSuccess(`成功删除 ${successCount} 个用户`);
+                setTimeout(() => location.reload(), 1500);
+            } else {
+                showError(`删除完成：成功 ${successCount} 个，失败 ${errorCount} 个`);
+                setTimeout(() => location.reload(), 2000);
+            }
+        })
+        .catch(error => {
+            hideLoading();
+            showError('批量删除失败：' + error.message);
+        });
+}
+
+// 删除用户
+function deleteUser(userId, userName) {
+    currentUserId = userId;
+    
+    const modal = document.getElementById('deleteConfirmModal');
+    const title = document.getElementById('deleteConfirmTitle');
+    const message = document.getElementById('deleteConfirmMessage');
+    
+    title.textContent = `确定要删除用户 "${userName}" 吗？`;
+    message.textContent = `用户 "${userName}" 的所有数据将被永久删除，此操作不可恢复。`;
+    
+    modal.style.display = 'flex';
+}
+
+// 确认删除
+function confirmDelete() {
+    if (!currentUserId) return;
+    
+    const modal = document.getElementById('deleteConfirmModal');
+    modal.style.display = 'none';
+    
+    showLoading();
+    
+    fetch(`/delete_user/${currentUserId}`, {
+        method: 'DELETE',
+        headers: {
+            'Content-Type': 'application/json',
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        hideLoading();
+        
+        if (data.success) {
+            showSuccess('用户删除成功！');
+            setTimeout(() => location.reload(), 1500);
+        } else {
+            showError('删除失败：' + data.error);
+        }
+    })
+    .catch(error => {
+        hideLoading();
+        showError('删除失败：' + error.message);
+    });
+}
+
+// 关闭删除确认模态框
+function closeDeleteModal() {
+    document.getElementById('deleteConfirmModal').style.display = 'none';
+    currentUserId = null;
+}
+
+// 导出用户数据
+function exportUserData() {
+    showLoading();
+    
+    fetch('/api/users')
+        .then(response => response.json())
+        .then(users => {
+            hideLoading();
+            
+            // 创建CSV内容
+            const csvContent = convertUsersToCSV(users);
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            
+            link.setAttribute('href', url);
+            link.setAttribute('download', `users_${new Date().toISOString().slice(0, 10)}.csv`);
+            link.style.visibility = 'hidden';
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        })
+        .catch(error => {
+            hideLoading();
+            showError('导出失败：' + error.message);
+        });
+}
+
+function convertUsersToCSV(users) {
+    const headers = ['ID', '姓名', '邮箱', '年龄', '创建时间'];
+    let csv = headers.join(',') + '\n';
+    
+    users.forEach(user => {
+        const row = [
+            user.id,
+            `"${user.name || ''}"`,
+            `"${user.email || ''}"`,
+            user.age || '',
+            user.created_at || ''
+        ];
+        csv += row.join(',') + '\n';
+    });
+    
+    return csv;
+}
+
+// 刷新用户列表
+function refreshUserList() {
+    showLoading();
+    
+    // 简单刷新页面
+    setTimeout(() => {
+        hideLoading();
+        location.reload();
+    }, 500);
+}
+
+// 工具函数
+function showLoading() {
+    const overlay = document.createElement('div');
+    overlay.id = 'loadingOverlay';
+    overlay.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255,255,255,0.8);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        backdrop-filter: blur(5px);
+    `;
+    
+    overlay.innerHTML = `
+        <div style="text-align: center;">
+            <div class="loading-spinner" style="width: 40px; height: 40px; border-width: 4px;"></div>
+            <p style="margin-top: 1rem; color: var(--primary-color);">处理中...</p>
+        </div>
+    `;
+    
+    document.body.appendChild(overlay);
+}
+
+function hideLoading() {
+    const overlay = document.getElementById('loadingOverlay');
+    if (overlay) {
+        overlay.remove();
+    }
+}
+
+function showSuccess(message) {
+    const flash = document.createElement('div');
+    flash.className = 'flash-message flash-success';
+    flash.innerHTML = `
+        <i class="fas fa-check-circle"></i>
+        ${message}
+        <button class="flash-close" onclick="this.parentElement.remove()">
+            <i class="fas fa-times"></i>
+        </button>
+    `;
+    
+    document.querySelector('.flash-messages')?.appendChild(flash);
+    setTimeout(() => flash.remove(), 5000);
+}
+
+function showError(message) {
+    const flash = document.createElement('div');
+    flash.className = 'flash-message flash-error';
+    flash.innerHTML = `
+        <i class="fas fa-exclamation-circle"></i>
+        ${message}
+        <button class="flash-close" onclick="this.parentElement.remove()">
+            <i class="fas fa-times"></i>
+        </button>
+    `;
+    
+    document.querySelector('.flash-messages')?.appendChild(flash);
+    setTimeout(() => flash.remove(), 5000);
+}
+
+// 关闭模态框的ESC键支持
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        closeDeleteModal();
+    }
+});
+
+// 点击模态框外部关闭
+window.onclick = function(event) {
+    if (event.target.classList.contains('modal-overlay')) {
+        closeDeleteModal();
+    }
+}
+</script>
+{% endblock %}

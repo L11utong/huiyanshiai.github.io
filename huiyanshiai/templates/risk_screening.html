@@ -1,0 +1,905 @@
+{% extends "base.html" %}
+
+{% block title %}风险初筛 - 慧眼识癌{% endblock %}
+
+{% block content %}
+<!-- 页面头部 -->
+<section class="risk-screening-header">
+    <div class="container">
+        <h1><i class="fas fa-clipboard-list"></i> 癌症风险初筛</h1>
+        <p>填写健康问卷，快速评估您的癌症风险等级</p>
+        <div class="hero-actions">
+            <a href="#questionnaire" class="btn btn-white">
+                <i class="fas fa-edit"></i> 开始评估
+            </a>
+            <a href="#risk-rules" class="btn btn-outline-white">
+                <i class="fas fa-chart-line"></i> 评分规则
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- 风险评分规则说明 -->
+<section id="risk-rules" class="risk-rules-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>风险评分规则</h2>
+            <p>基于多维度因素综合评估，总分≥4分为中高风险</p>
+        </div>
+        
+        <div class="rules-grid">
+            <div class="rule-card">
+                <div class="rule-icon"><i class="fas fa-calendar-alt"></i></div>
+                <h4>年龄 ≥50岁</h4>
+                <span class="rule-score">+2分</span>
+            </div>
+            <div class="rule-card">
+                <div class="rule-icon"><i class="fas fa-calendar-alt"></i></div>
+                <h4>年龄 40-49岁</h4>
+                <span class="rule-score">+1分</span>
+            </div>
+            <div class="rule-card">
+                <div class="rule-icon"><i class="fas fa-dna"></i></div>
+                <h4>一级亲属患癌</h4>
+                <span class="rule-score">+2分</span>
+            </div>
+            <div class="rule-card">
+                <div class="rule-icon"><i class="fas fa-smoking"></i></div>
+                <h4>吸烟 ≥20包年</h4>
+                <span class="rule-score">+2分</span>
+            </div>
+            <div class="rule-card">
+                <div class="rule-icon"><i class="fas fa-virus"></i></div>
+                <h4>慢性乙肝/HPV+/IBD</h4>
+                <span class="rule-score">+2分</span>
+            </div>
+            <div class="rule-card">
+                <div class="rule-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                <h4>出现≥1项警示症状</h4>
+                <span class="rule-score">+3分</span>
+            </div>
+        </div>
+        
+        <div class="risk-level-info">
+            <div class="level low"><span class="dot"></span> 总分 &lt;4分 → 低风险</div>
+            <div class="level medium"><span class="dot"></span> 总分 ≥4分 → 中高风险</div>
+        </div>
+    </div>
+</section>
+
+<!-- 风险评估问卷 -->
+<section id="questionnaire" class="questionnaire-section">
+    <div class="container">
+        <div class="questionnaire-card">
+            <div class="card-header">
+                <h3><i class="fas fa-edit"></i> 癌症风险评估问卷</h3>
+                <p>请如实填写以下信息，所有数据将严格保密</p>
+            </div>
+            
+            <div class="form-wrapper">
+                <form id="riskForm" class="questionnaire-form">
+                    <!-- 人口学信息 -->
+                    <div class="form-section">
+                        <h4><i class="fas fa-user"></i> 人口学信息</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>年龄 <span class="required">*</span></label>
+                                <input type="number" id="age" class="form-control" required min="0" max="120" placeholder="请输入年龄">
+                            </div>
+                            <div class="form-group">
+                                <label>性别 <span class="required">*</span></label>
+                                <select id="gender" class="form-control" required>
+                                    <option value="">请选择</option>
+                                    <option value="男">男</option>
+                                    <option value="女">女</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>职业</label>
+                                <input type="text" id="occupation" class="form-control" placeholder="您的职业">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>是否接触致癌物（石棉、苯、放射线等）</label>
+                            <select id="occupational_exposure" class="form-control">
+                                <option value="false">否</option>
+                                <option value="true">是</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- 生活方式 -->
+                    <div class="form-section">
+                        <h4><i class="fas fa-heartbeat"></i> 生活方式</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>吸烟状况</label>
+                                <select id="smoking_status" class="form-control">
+                                    <option value="从不">从不吸烟</option>
+                                    <option value="已戒烟">已戒烟</option>
+                                    <option value="当前吸烟">当前吸烟</option>
+                                </select>
+                            </div>
+                            <div class="form-group" id="smoking_detail_group" style="display:none;">
+                                <label>吸烟年数</label>
+                                <input type="number" id="smoking_years" class="form-control" placeholder="吸烟多少年">
+                            </div>
+                            <div class="form-group" id="smoking_per_day_group" style="display:none;">
+                                <label>每日吸烟量（支）</label>
+                                <input type="number" id="smoking_per_day" class="form-control" placeholder="每天多少支">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>饮酒情况</label>
+                                <select id="alcohol_status" class="form-control">
+                                    <option value="从不">从不饮酒</option>
+                                    <option value="偶尔">偶尔饮酒</option>
+                                    <option value="经常">经常饮酒</option>
+                                    <option value="大量">大量饮酒</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>运动频率</label>
+                                <select id="exercise_frequency" class="form-control">
+                                    <option value="很少">很少运动</option>
+                                    <option value="每周1-2次">每周1-2次</option>
+                                    <option value="每周3-5次">每周3-5次</option>
+                                    <option value="几乎每天">几乎每天</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 家族史 -->
+                    <div class="form-section">
+                        <h4><i class="fas fa-dna"></i> 家族史</h4>
+                        <div class="form-group">
+                            <label>一级亲属（父母、兄弟姐妹、子女）是否有癌症史？</label>
+                            <select id="family_cancer" class="form-control">
+                                <option value="false">无</option>
+                                <option value="true">有</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="family_details_group" style="display:none;">
+                            <label>请描述具体癌种和发病年龄</label>
+                            <textarea id="family_cancer_details" class="form-control" rows="2" placeholder="例如：父亲肺癌，55岁确诊"></textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- 个人病史 -->
+                    <div class="form-section">
+                        <h4><i class="fas fa-notes-medical"></i> 个人病史</h4>
+                        <div class="form-group">
+                            <label>慢性疾病（乙肝/丙肝、HPV感染、炎症性肠病等）</label>
+                            <textarea id="chronic_diseases" class="form-control" rows="2" placeholder="请列出您患有的慢性疾病"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>癌前病变史</label>
+                            <textarea id="precancerous_history" class="form-control" rows="2" placeholder="例如：结肠腺瘤、宫颈CIN等"></textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- 警示症状 -->
+                    <div class="form-section">
+                        <h4><i class="fas fa-exclamation-triangle"></i> 警示症状（近6个月内）</h4>
+                        <div class="symptoms-grid">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="symptom_weight_loss"> 不明原因体重下降(>5%)
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="symptom_cough"> 持续咳嗽/声音嘶哑>2周
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="symptom_blood_stool"> 便血、黑便或大便习惯改变
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="symptom_breast_lump"> 乳房肿块或乳头溢液
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="symptom_hematuria"> 血尿、排尿困难
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="symptom_dysphagia"> 吞咽困难、上腹痛
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>其他症状</label>
+                            <textarea id="symptom_other" class="form-control" rows="2" placeholder="其他需要说明的症状"></textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- 表单操作 -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-calculator"></i> 提交评估
+                        </button>
+                        <button type="reset" class="btn-secondary">
+                            <i class="fas fa-redo"></i> 重置
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- 评估结果区域 -->
+            <div id="resultArea" class="result-area" style="display: none;">
+                <div class="result-card">
+                    <div class="result-header">
+                        <h3><i class="fas fa-chart-line"></i> 风险评估报告</h3>
+                    </div>
+                    <div class="result-body">
+                        <div class="score-display">
+                            <span class="score-label">风险评分</span>
+                            <span class="score-value" id="riskScore">0</span>
+                            <span class="score-unit">分</span>
+                        </div>
+                        <div class="risk-level-display" id="riskLevelDisplay">
+                            <span class="level-badge" id="levelBadge">低风险</span>
+                        </div>
+                        <div class="risk-details" id="riskDetails">
+                            <p><strong>风险因素分析：</strong></p>
+                            <ul id="riskFactorsList"></ul>
+                        </div>
+                        <div class="recommendation-box" id="recommendationBox">
+                            <h4><i class="fas fa-lightbulb"></i> 健康建议</h4>
+                            <p id="recommendationText"></p>
+                        </div>
+                        <!-- 跳转按钮区域 -->
+                        <div id="nextStepButtons" class="next-step-buttons"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* ========== 风险初筛页面样式 ========== */
+
+.risk-screening-header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: white;
+    padding: 60px 0;
+}
+
+.risk-screening-header h1 {
+    font-size: 2rem;
+    margin-bottom: 16px;
+}
+
+.risk-screening-header p {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-bottom: 24px;
+}
+
+.btn-white {
+    background: white;
+    color: #4361ee;
+    border: none;
+}
+
+.btn-outline-white {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+}
+
+.btn-outline-white:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* 评分规则区域 */
+.risk-rules-section {
+    padding: 60px 0;
+    background: #f8fafc;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-header h2 {
+    font-size: 1.8rem;
+    color: #1a1a2e;
+    margin-bottom: 12px;
+}
+
+.section-header p {
+    color: #6c757d;
+}
+
+.rules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 800px;
+    margin: 0 auto 30px;
+}
+
+.rule-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.rule-icon i {
+    font-size: 28px;
+    color: #4361ee;
+    margin-bottom: 12px;
+}
+
+.rule-card h4 {
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    color: #1a1a2e;
+}
+
+.rule-score {
+    display: inline-block;
+    background: #e8f0fe;
+    color: #4361ee;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.risk-level-info {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.level {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+}
+
+.level.low {
+    background: #d4edda;
+    color: #155724;
+}
+
+.level.medium {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.level.low .dot {
+    background: #28a745;
+}
+
+.level.medium .dot {
+    background: #ffc107;
+}
+
+/* 问卷区域 */
+.questionnaire-section {
+    padding: 60px 0;
+    background: #ffffff;
+}
+
+.questionnaire-card {
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.card-header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: white;
+    padding: 28px 32px;
+    text-align: center;
+}
+
+.card-header h3 {
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+}
+
+.card-header p {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+.form-wrapper {
+    padding: 32px;
+}
+
+.form-section {
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.form-section h4 {
+    color: #4361ee;
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    font-size: 0.85rem;
+    color: #1a1a2e;
+}
+
+.required {
+    color: #f72585;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #4361ee;
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+}
+
+textarea.form-control {
+    resize: vertical;
+}
+
+.symptoms-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: #4a5568;
+}
+
+.checkbox-label input {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.form-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+.btn-submit {
+    padding: 12px 32px;
+    background: linear-gradient(135deg, #4361ee, #7209b7);
+    color: white;
+    border: none;
+    border-radius: 40px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
+}
+
+.btn-secondary {
+    padding: 12px 32px;
+    background: #f1f5f9;
+    color: #1a1a2e;
+    border: none;
+    border-radius: 40px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+    background: #e2e8f0;
+}
+
+/* 结果区域 */
+.result-area {
+    padding: 0 32px 32px 32px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.result-card {
+    background: #f8fafc;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.result-header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: white;
+    padding: 16px 24px;
+}
+
+.result-header h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.result-body {
+    padding: 24px;
+}
+
+.score-display {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.score-label {
+    font-size: 0.85rem;
+    color: #6c757d;
+    display: block;
+}
+
+.score-value {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #1a1a2e;
+}
+
+.score-unit {
+    font-size: 1rem;
+    color: #6c757d;
+}
+
+.risk-level-display {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.level-badge {
+    display: inline-block;
+    padding: 8px 24px;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.level-badge.low {
+    background: #d4edda;
+    color: #155724;
+}
+
+.level-badge.high {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.risk-details {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.risk-details p {
+    margin: 0 0 8px 0;
+    font-size: 0.85rem;
+}
+
+.risk-details ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.risk-details li {
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    color: #4a5568;
+}
+
+.recommendation-box {
+    background: #e8f0fe;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+.recommendation-box h4 {
+    margin: 0 0 8px 0;
+    font-size: 0.9rem;
+}
+
+.recommendation-box p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #4a5568;
+    line-height: 1.5;
+}
+
+.next-step-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.btn-next {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #4361ee, #7209b7);
+    color: white;
+    text-decoration: none;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+}
+
+.btn-next:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
+}
+
+.btn-outline-next {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    background: transparent;
+    color: #4361ee;
+    border: 2px solid #4361ee;
+    text-decoration: none;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+}
+
+.btn-outline-next:hover {
+    background: #4361ee;
+    color: white;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .rules-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .risk-level-info {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .symptoms-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-wrapper {
+        padding: 20px;
+    }
+    
+    .result-area {
+        padding: 0 20px 20px 20px;
+    }
+    
+    .next-step-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn-next, .btn-outline-next {
+        width: 100%;
+        justify-content: center;
+    }
+}
+</style>
+
+<script>
+// 吸烟状况显示/隐藏
+const smokingStatus = document.getElementById('smoking_status');
+const smokingDetailGroup = document.getElementById('smoking_detail_group');
+const smokingPerDayGroup = document.getElementById('smoking_per_day_group');
+
+if (smokingStatus) {
+    smokingStatus.addEventListener('change', function() {
+        const show = this.value !== '从不';
+        if (smokingDetailGroup) smokingDetailGroup.style.display = show ? 'block' : 'none';
+        if (smokingPerDayGroup) smokingPerDayGroup.style.display = show ? 'block' : 'none';
+    });
+}
+
+// 家族史显示/隐藏
+const familyCancer = document.getElementById('family_cancer');
+const familyDetailsGroup = document.getElementById('family_details_group');
+
+if (familyCancer) {
+    familyCancer.addEventListener('change', function() {
+        if (familyDetailsGroup) {
+            familyDetailsGroup.style.display = this.value === 'true' ? 'block' : 'none';
+        }
+    });
+}
+
+// 计算包年
+function calculatePackYears(years, perDay) {
+    return (years * perDay) / 20;
+}
+
+// 获取警示症状列表
+function getSelectedSymptoms() {
+    const symptoms = [];
+    if (document.getElementById('symptom_weight_loss')?.checked) symptoms.push('不明原因体重下降');
+    if (document.getElementById('symptom_cough')?.checked) symptoms.push('持续咳嗽/声音嘶哑');
+    if (document.getElementById('symptom_blood_stool')?.checked) symptoms.push('便血、黑便');
+    if (document.getElementById('symptom_breast_lump')?.checked) symptoms.push('乳房肿块');
+    if (document.getElementById('symptom_hematuria')?.checked) symptoms.push('血尿');
+    if (document.getElementById('symptom_dysphagia')?.checked) symptoms.push('吞咽困难');
+    return symptoms;
+}
+
+// 表单提交
+const riskForm = document.getElementById('riskForm');
+if (riskForm) {
+    riskForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // 验证必填项
+        const age = parseInt(document.getElementById('age')?.value);
+        const gender = document.getElementById('gender')?.value;
+        
+        if (!age || !gender) {
+            alert('请填写年龄和性别');
+            return;
+        }
+        
+        // 计算风险评分
+        let score = 0;
+        const riskFactors = [];
+        
+        // 年龄评分
+        if (age >= 50) {
+            score += 2;
+            riskFactors.push('年龄 ≥50岁 (+2分)');
+        } else if (age >= 40) {
+            score += 1;
+            riskFactors.push('年龄 40-49岁 (+1分)');
+        }
+        
+        // 家族史
+        if (document.getElementById('family_cancer')?.value === 'true') {
+            score += 2;
+            riskFactors.push('一级亲属患癌史 (+2分)');
+        }
+        
+        // 吸烟史
+        const smokingStatusVal = document.getElementById('smoking_status')?.value;
+        if (smokingStatusVal === '当前吸烟') {
+            const years = parseInt(document.getElementById('smoking_years')?.value) || 0;
+            const perDay = parseInt(document.getElementById('smoking_per_day')?.value) || 0;
+            const packYears = calculatePackYears(years, perDay);
+            if (packYears >= 20) {
+                score += 2;
+                riskFactors.push(`吸烟 ≥20包年 (${packYears.toFixed(1)}包年) (+2分)`);
+            }
+        }
+        
+        // 慢性疾病
+        const chronicDiseases = document.getElementById('chronic_diseases')?.value || '';
+        if (chronicDiseases.includes('乙肝') || chronicDiseases.includes('HPV') || chronicDiseases.includes('炎症性肠病')) {
+            score += 2;
+            riskFactors.push('慢性乙肝/HPV感染/炎症性肠病 (+2分)');
+        }
+        
+        // 警示症状
+        const symptoms = getSelectedSymptoms();
+        if (symptoms.length >= 1) {
+            score += 3;
+            riskFactors.push(`出现${symptoms.length}项警示症状 (+3分)`);
+        }
+        
+        const riskLevel = score >= 4 ? '中高风险' : '低风险';
+        const riskLevelClass = score >= 4 ? 'high' : 'low';
+        
+        // 生成风险因素列表HTML
+        let riskFactorsHtml = '';
+        if (riskFactors.length > 0) {
+            riskFactorsHtml = '<ul>' + riskFactors.map(f => `<li>${f}</li>`).join('') + '</ul>';
+        } else {
+            riskFactorsHtml = '<p>未发现明显风险因素</p>';
+        }
+        
+        // 生成建议和跳转按钮
+        let recommendationText = '';
+        let nextStepHtml = '';
+        
+        if (riskLevel === '中高风险') {
+            recommendationText = '您的风险评分较高，建议进行基础医学检查以进一步评估健康状况。';
+            nextStepHtml = `
+                <a href="{{ url_for('basic_examination') }}?risk=high&score=${score}" class="btn-next">
+                    <i class="fas fa-stethoscope"></i> 前往基础医学检查
+                </a>
+                <a href="{{ url_for('rna_screening') }}" class="btn-outline-next">
+                    <i class="fas fa-droplet"></i> 直接进行RNA检测
+                </a>
+            `;
+        } else {
+            recommendationText = '您的风险评分较低，建议保持健康生活方式，定期进行健康体检。';
+            nextStepHtml = `
+                <a href="{{ url_for('basic_examination') }}?risk=low&score=${score}" class="btn-outline-next">
+                    <i class="fas fa-stethoscope"></i> 了解基础检查
+                </a>
+            `;
+        }
+        
+        // 显示结果
+        const riskScoreSpan = document.getElementById('riskScore');
+        const levelBadgeSpan = document.getElementById('levelBadge');
+        const riskFactorsList = document.getElementById('riskFactorsList');
+        const recommendationTextP = document.getElementById('recommendationText');
+        const nextStepButtons = document.getElementById('nextStepButtons');
+        const resultArea = document.getElementById('resultArea');
+        
+        if (riskScoreSpan) riskScoreSpan.textContent = score;
+        if (levelBadgeSpan) {
+            levelBadgeSpan.textContent = riskLevel;
+            levelBadgeSpan.className = `level-badge ${riskLevelClass}`;
+        }
+        if (riskFactorsList) riskFactorsList.innerHTML = riskFactorsHtml;
+        if (recommendationTextP) recommendationTextP.textContent = recommendationText;
+        if (nextStepButtons) nextStepButtons.innerHTML = nextStepHtml;
+        if (resultArea) resultArea.style.display = 'block';
+        
+        // 滚动到结果区域
+        document.getElementById('resultArea')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+}
+</script>
+{% endblock %}

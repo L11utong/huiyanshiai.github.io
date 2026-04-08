@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}页面未找到 - Flask应用{% endblock %}
+
+{% block content %}
+<div class="container text-center py-5">
+    <div class="error-container">
+        <div class="error-code">404</div>
+        <div class="error-icon">
+            <i class="fas fa-exclamation-triangle fa-4x text-warning"></i>
+        </div>
+        <h1 class="error-title">页面未找到</h1>
+        <p class="error-message">
+            抱歉，您请求的页面不存在或已被移除。
+        </p>
+        <div class="error-actions mt-4">
+            <a href="{{ url_for('index') }}" class="btn btn-primary">
+                <i class="fas fa-home"></i> 返回首页
+            </a>
+            <a href="javascript:history.back()" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left"></i> 返回上一页
+            </a>
+        </div>
+        <div class="error-help mt-4">
+            <small class="text-muted">
+                如果您认为这是一个错误，请联系管理员。
+            </small>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block styles %}
+<style>
+.error-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 40px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.error-code {
+    font-size: 8rem;
+    font-weight: bold;
+    color: #e74c3c;
+    line-height: 1;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+}
+
+.error-icon {
+    margin: 20px 0;
+}
+
+.error-title {
+    color: #333;
+    margin: 20px 0;
+    font-size: 2rem;
+}
+
+.error-message {
+    color: #666;
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+.error-actions .btn {
+    margin: 0 10px;
+    min-width: 120px;
+}
+
+@media (max-width: 768px) {
+    .error-code {
+        font-size: 6rem;
+    }
+    
+    .error-title {
+        font-size: 1.5rem;
+    }
+    
+    .error-message {
+        font-size: 1rem;
+    }
+    
+    .error-actions .btn {
+        margin: 5px;
+        width: 100%;
+    }
+}
+</style>
+{% endblock %}

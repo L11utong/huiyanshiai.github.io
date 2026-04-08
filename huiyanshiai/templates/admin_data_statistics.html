@@ -1,0 +1,381 @@
+{% extends "base.html" %}
+
+{% block title %}数据统计与分析 - 管理员后台{% endblock %}
+
+{% block content %}
+<!-- 页面头部 -->
+<section class="data-analysis-header">
+    <div class="container">
+        <h1><i class="fas fa-chart-line"></i> 数据统计与分析</h1>
+        <p>查看平台健康数据的可视化分析和统计报告</p>
+        <div class="hero-actions">
+            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-white">
+                <i class="fas fa-arrow-left"></i> 返回后台
+            </a>
+            <a href="#statistics" class="btn btn-outline-white">
+                <i class="fas fa-chart-bar"></i> 查看统计
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- 统计卡片 -->
+<div class="dashboard-grid">
+    <div class="dashboard-card">
+        <i class="fas fa-users"></i>
+        <h3>总数据量</h3>
+        <div class="stat-number">{{ stats.total }}</div>
+        <div class="stat-label">条健康数据</div>
+    </div>
+    
+    <div class="dashboard-card">
+        <i class="fas fa-user-clock"></i>
+        <h3>平均年龄</h3>
+        <div class="stat-number">{{ "%.1f"|format(stats.avg_stats.avg_age) if stats.avg_stats.avg_age else 0 }}</div>
+        <div class="stat-label">岁</div>
+    </div>
+    
+    <div class="dashboard-card">
+        <i class="fas fa-weight"></i>
+        <h3>平均BMI</h3>
+        <div class="stat-number">{{ "%.1f"|format(stats.avg_stats.avg_bmi) if stats.avg_stats.avg_bmi else 0 }}</div>
+        <div class="stat-label">kg/m²</div>
+    </div>
+    
+    <div class="dashboard-card">
+        <i class="fas fa-exclamation-triangle"></i>
+        <h3>高风险数据</h3>
+        <div class="stat-number">{{ risk_counts.高 }}</div>
+        <div class="stat-label">需要关注</div>
+    </div>
+    
+    <div class="dashboard-card">
+        <i class="fas fa-dna"></i>
+        <h3>RNA标志物检测</h3>
+        <div class="stat-number">{{ rna_positive_count }}</div>
+        <div class="stat-label">已检测人数</div>
+    </div>
+    
+    <div class="dashboard-card">
+        <i class="fas fa-chart-pie"></i>
+        <h3>健康数据覆盖</h3>
+        <div class="stat-number">{{ stats.gender_stats|length }}</div>
+        <div class="stat-label">种性别分布</div>
+    </div>
+</div>
+
+<!-- 数据可视化图表 -->
+<section id="statistics" class="data-visualization">
+    <div class="container">
+        <div class="section-header">
+            <h2>数据统计与分析</h2>
+            <p>基于平台数据的可视化分析，了解健康数据分布情况</p>
+        </div>
+        
+        <div class="charts-grid">
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3><i class="fas fa-venus-mars"></i> 性别分布</h3>
+                    <span class="badge badge-low">实时更新</span>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="genderChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3><i class="fas fa-exclamation-triangle"></i> 风险等级分布</h3>
+                    <span class="badge badge-low">实时更新</span>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="riskChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3><i class="fas fa-chart-line"></i> 年龄分布</h3>
+                    <span class="badge badge-low">实时更新</span>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="ageChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3><i class="fas fa-weight"></i> BMI分布</h3>
+                    <span class="badge badge-low">实时更新</span>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="bmiChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 健康数据管理表格 -->
+<section class="data-table-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>健康数据管理</h2>
+            <p>查看和管理所有已提交的健康数据记录</p>
+        </div>
+        
+        <div class="table-container">
+            <div class="table-header">
+                <h3><i class="fas fa-table"></i> 健康数据记录</h3>
+                <div class="table-tools">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="搜索姓名或风险等级...">
+                    </div>
+                    <button class="btn btn-white" onclick="exportData()">
+                        <i class="fas fa-download"></i> 导出数据
+                    </button>
+                </div>
+            </div>
+            
+            <div class="table-wrapper">
+                <table class="data-table" id="healthDataTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>姓名</th>
+                            <th>年龄</th>
+                            <th>性别</th>
+                            <th>BMI</th>
+                            <th>吸烟史</th>
+                            <th>肿瘤标志物</th>
+                            <th>RNA标志物</th>
+                            <th>风险等级</th>
+                            <th>提交时间</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for data in health_data %}
+                        <tr>
+                            <td>{{ data.id }}</td>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="fas fa-user-circle" style="color: var(--primary-color);"></i>
+                                    {{ data.patient_name }}
+                                </div>
+                            </td>
+                            <td>{{ data.age }}</td>
+                            <td>{{ data.gender }}</td>
+                            <td>
+                                {% if data.bmi %}
+                                    <span class="badge 
+                                        {% if data.bmi < 18.5 %}badge-high
+                                        {% elif data.bmi < 24 %}badge-low
+                                        {% elif data.bmi < 28 %}badge-medium
+                                        {% else %}badge-high{% endif %}">
+                                        {{ data.bmi }}
+                                    </span>
+                                {% else %}
+                                    <span class="text-muted">未填写</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if data.smoking_history %}
+                                    <span class="badge 
+                                        {% if '吸烟' in data.smoking_history or 'smok' in data.smoking_history.lower() %}badge-high
+                                        {% else %}badge-low{% endif %}">
+                                        {{ data.smoking_history[:10] }}{% if data.smoking_history|length > 10 %}...{% endif %}
+                                    </span>
+                                {% else %}
+                                    <span class="badge badge-low">无</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if data.tumor_marker %}
+                                    <span class="badge badge-medium" title="{{ data.tumor_marker }}">
+                                        {{ data.tumor_marker[:15] }}{% if data.tumor_marker|length > 15 %}...{% endif %}
+                                    </span>
+                                {% else %}
+                                    <span class="text-muted">未填写</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if data.rna_marker %}
+                                    <span class="badge" style="background: linear-gradient(135deg, #4361ee10, #7209b710); color: #4361ee;" title="{{ data.rna_marker }}">
+                                        <i class="fas fa-dna"></i> {{ data.rna_marker[:12] }}{% if data.rna_marker|length > 12 %}...{% endif %}
+                                    </span>
+                                {% else %}
+                                    <span class="text-muted">未填写</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <span class="badge 
+                                    {% if data.risk_level == '高' %}badge-high
+                                    {% elif data.risk_level == '中' %}badge-medium
+                                    {% else %}badge-low{% endif %}">
+                                    {{ data.risk_level }}
+                                </span>
+                            </td>
+                            <td>
+                                <small>{{ data.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+                            </td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-action btn-view" onclick="showDataDetails({{ data.id }})"
+                                            title="查看详情">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn-action btn-delete" onclick="deleteHealthData({{ data.id }}, '{{ data.patient_name }}')"
+                                            title="删除数据">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- 分页 -->
+            <div class="pagination" id="pagination"></div>
+        </div>
+    </div>
+</section>
+
+<!-- 数据详情模态框 -->
+<div class="modal-overlay" id="dataDetailsModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fas fa-file-medical-alt"></i> 健康数据详情</h3>
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body" id="dataDetailsContent"></div>
+    </div>
+</div>
+
+<style>
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 1.8rem;
+    margin-top: 2rem;
+}
+
+.chart-container {
+    background: white;
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+}
+
+.chart-wrapper {
+    position: relative;
+    width: 100%;
+    height: 280px;
+}
+
+.chart-wrapper canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+@media (max-width: 768px) {
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+    .chart-wrapper {
+        height: 240px;
+    }
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// 图表数据
+const genderLabels = {{ stats.gender_stats|map(attribute='gender')|list|tojson }};
+const genderData = {{ stats.gender_stats|map(attribute='count')|list|tojson }};
+const riskLabels = {{ stats.risk_stats|map(attribute='risk_level')|list|tojson }};
+const riskData = {{ stats.risk_stats|map(attribute='count')|list|tojson }};
+
+// 年龄分布计算
+const healthDataList = {{ health_data|tojson }};
+const ageCounts = [0, 0, 0, 0, 0];
+healthDataList.forEach(item => {
+    const age = item.age;
+    if (age) {
+        if (age < 30) ageCounts[0]++;
+        else if (age < 40) ageCounts[1]++;
+        else if (age < 50) ageCounts[2]++;
+        else if (age < 60) ageCounts[3]++;
+        else ageCounts[4]++;
+    }
+});
+
+// BMI分布计算
+const bmiCounts = [0, 0, 0, 0];
+healthDataList.forEach(item => {
+    const bmi = item.bmi;
+    if (bmi) {
+        if (bmi < 18.5) bmiCounts[0]++;
+        else if (bmi < 24) bmiCounts[1]++;
+        else if (bmi < 28) bmiCounts[2]++;
+        else bmiCounts[3]++;
+    }
+});
+
+// 初始化所有图表
+document.addEventListener('DOMContentLoaded', function() {
+    initCharts();
+    initSearch();
+    initPagination();
+});
+
+function initCharts() {
+    new Chart(document.getElementById('genderChart'), {
+        type: 'doughnut',
+        data: { labels: genderLabels, datasets: [{ data: genderData, backgroundColor: ['#4361ee', '#f72585', '#4cc9f0'] }] },
+        options: { responsive: true, maintainAspectRatio: true }
+    });
+    
+    new Chart(document.getElementById('riskChart'), {
+        type: 'pie',
+        data: { labels: riskLabels, datasets: [{ data: riskData, backgroundColor: ['#4cc9f0', '#ffc107', '#f72585'] }] },
+        options: { responsive: true, maintainAspectRatio: true }
+    });
+    
+    new Chart(document.getElementById('ageChart'), {
+        type: 'bar',
+        data: { labels: ['<30岁', '30-40岁', '40-50岁', '50-60岁', '60岁以上'], datasets: [{ label: '人数', data: ageCounts, backgroundColor: 'rgba(67, 97, 238, 0.7)' }] },
+        options: { responsive: true, maintainAspectRatio: true, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+    });
+    
+    new Chart(document.getElementById('bmiChart'), {
+        type: 'bar',
+        data: { labels: ['偏瘦', '正常', '超重', '肥胖'], datasets: [{ label: '人数', data: bmiCounts, backgroundColor: ['#4cc9f0', '#2ecc71', '#ffc107', '#f72585'] }] },
+        options: { responsive: true, maintainAspectRatio: true, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+    });
+}
+
+function initSearch() {
+    const searchInput = document.getElementById('searchInput');
+    const rows = document.querySelectorAll('#healthDataTable tbody tr');
+    searchInput.addEventListener('keyup', function() {
+        const term = this.value.toLowerCase();
+        rows.forEach(row => {
+            const text = row.textContent.toLowerCase();
+            row.style.display = text.includes(term) ? '' : 'none';
+        });
+    });
+}
+
+function initPagination() { /* 分页逻辑 */ }
+function showDataDetails(id) { /* 详情逻辑 */ }
+function deleteHealthData(id, name) { /* 删除逻辑 */ }
+function exportData() { /* 导出逻辑 */ }
+function closeModal() { document.getElementById('dataDetailsModal').style.display = 'none'; }
+</script>
+{% endblock %}

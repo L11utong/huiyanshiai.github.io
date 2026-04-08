@@ -1,0 +1,809 @@
+{% extends "base.html" %}
+
+{% block title %}RNA健康分析报告 - 慧眼识癌{% endblock %}
+
+{% block content %}
+<!-- 报告头部 -->
+<section class="report-header">
+    <div class="container">
+        <div class="report-header-content">
+            <div class="report-title-section">
+                <h1><i class="fas fa-file-alt"></i> 健康分析报告</h1>
+                <p class="report-id">报告编号：{{ data.id }}{{ '%06d'|format(data.id) }}</p>
+            </div>
+            <div class="report-date-section">
+                <p><i class="fas fa-calendar-alt"></i> 生成日期：{{ report_date.strftime('%Y年%m月%d日') }}</p>
+                <p><i class="fas fa-chart-line"></i> 报告版本：V2.0</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 健康评分卡片 -->
+<section class="score-section">
+    <div class="container">
+        <div class="score-card">
+            <div class="score-left">
+                <div class="score-circle">
+                    <svg viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="45" fill="none" stroke="#e2e8f0" stroke-width="8"/>
+                        <circle cx="50" cy="50" r="45" fill="none" 
+                                stroke="url(#gradient)" stroke-width="8"
+                                stroke-dasharray="283" 
+                                stroke-dashoffset="{{ 283 - (283 * health_score.score / 100) }}"
+                                transform="rotate(-90 50 50)"/>
+                        <defs>
+                            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#4361ee"/>
+                                <stop offset="100%" style="stop-color:#7209b7"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="score-number">
+                        <span>{{ health_score.score }}</span>
+                        <small>分</small>
+                    </div>
+                </div>
+                <div class="score-level {{ health_score.level }}">
+                    <i class="fas fa-heartbeat"></i> 健康等级：{{ health_score.level }}
+                </div>
+            </div>
+            <div class="score-right">
+                <h3>综合健康评估</h3>
+                <p>基于您的个人信息、生活习惯、医学指标及RNA标志物等多维度数据，<br>
+                综合评估您的当前健康状况。建议定期复查，保持健康生活方式。</p>
+                <div class="risk-factors">
+                    <strong>主要风险因素：</strong>
+                    {% if health_score.risk_factors %}
+                        {% for factor in health_score.risk_factors %}
+                            <span class="risk-tag">{{ factor }}</span>
+                        {% endfor %}
+                    {% else %}
+                        <span class="risk-tag low">无明显风险因素</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 个人信息卡片 -->
+<section class="info-section">
+    <div class="container">
+        <div class="info-grid">
+            <div class="info-card">
+                <h3><i class="fas fa-user-circle"></i> 基本信息</h3>
+                <div class="info-row">
+                    <span class="info-label">姓名</span>
+                    <span class="info-value">{{ data.patient_name }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">年龄</span>
+                    <span class="info-value">{{ data.age }} 岁</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">性别</span>
+                    <span class="info-value">{{ data.gender }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">BMI指数</span>
+                    <span class="info-value">
+                        {% if data.bmi %}
+                            {{ data.bmi }} 
+                            {% if data.bmi < 18.5 %}
+                                <span class="badge-warning">偏瘦</span>
+                            {% elif data.bmi < 24 %}
+                                <span class="badge-success">正常</span>
+                            {% elif data.bmi < 28 %}
+                                <span class="badge-warning">超重</span>
+                            {% else %}
+                                <span class="badge-danger">肥胖</span>
+                            {% endif %}
+                        {% else %}
+                            未填写
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+            
+            <div class="info-card">
+                <h3><i class="fas fa-heartbeat"></i> 生活习惯</h3>
+                <div class="info-row">
+                    <span class="info-label">吸烟史</span>
+                    <span class="info-value">{{ data.smoking_history or '无' }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">饮酒情况</span>
+                    <span class="info-value">{{ data.alcohol_consumption or '从不' }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">体力活动</span>
+                    <span class="info-value">{{ data.physical_activity or '很少' }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">家族病史</span>
+                    <span class="info-value">{{ '有' if data.family_history else '无' }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- RNA标志物分析 - 重点展示 -->
+<section class="rna-section">
+    <div class="container">
+        <div class="section-header">
+            <h2><i class="fas fa-dna"></i> RNA标志物分析</h2>
+            <p>循环RNA标志物检测结果 · 液体活检技术</p>
+        </div>
+        
+        <div class="rna-card">
+            <div class="rna-header">
+                <div class="rna-icon">
+                    <i class="fas fa-microscope"></i>
+                </div>
+                <div class="rna-title">
+                    <h3>循环RNA表达分析</h3>
+                    <p>基于高通量测序技术检测外周血循环RNA表达水平</p>
+                </div>
+            </div>
+            <div class="rna-content">
+                {% if data.rna_marker %}
+                <div class="rna-marker-display">
+                    <div class="marker-item">
+                        <span class="marker-label">检测结果</span>
+                        <span class="marker-value">{{ data.rna_marker }}</span>
+                    </div>
+                    <div class="marker-interpretation">
+                        <h4><i class="fas fa-chart-line"></i> 结果解读</h4>
+                        <p>
+                            {% if '高表达' in data.rna_marker or '上调' in data.rna_marker %}
+                            检测到RNA标志物表达水平显著升高，提示可能存在早期肿瘤信号，建议进行进一步影像学检查。
+                            {% elif '阳性' in data.rna_marker %}
+                            检测到RNA标志物阳性，建议结合其他临床指标综合评估，定期复查。
+                            {% else %}
+                            未检测到明显异常的RNA标志物表达，建议保持健康生活方式，定期进行健康体检。
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+                {% else %}
+                <div class="no-data">
+                    <i class="fas fa-info-circle"></i>
+                    <p>本次未提交RNA标志物数据。RNA标志物检测可提供更早期的癌症风险评估，建议下次检测时添加。</p>
+                    <a href="{{ url_for('rna_screening') }}" class="btn btn-outline-primary">
+                        <i class="fas fa-droplet"></i> 了解RNA液体活检
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 医学指标分析 -->
+<section class="medical-section">
+    <div class="container">
+        <div class="section-header">
+            <h2><i class="fas fa-stethoscope"></i> 医学指标分析</h2>
+            <p>肿瘤标志物及基因检测结果</p>
+        </div>
+        
+        <div class="medical-grid">
+            <div class="medical-card">
+                <h4><i class="fas fa-flask"></i> 肿瘤标志物</h4>
+                <div class="medical-value">
+                    {{ data.tumor_marker or '未检测' }}
+                </div>
+                {% if data.tumor_marker %}
+                <div class="medical-note">
+                    <i class="fas fa-info-circle"></i> 肿瘤标志物升高不一定代表恶性肿瘤，需结合影像学检查综合判断。
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="medical-card">
+                <h4><i class="fas fa-dna"></i> 基因突变检测</h4>
+                <div class="medical-value">
+                    {{ data.gene_mutation or '未检测' }}
+                </div>
+                {% if data.gene_mutation %}
+                <div class="medical-note">
+                    <i class="fas fa-info-circle"></i> 特定基因突变可能提示遗传性肿瘤风险，建议遗传咨询。
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 风险分析与建议 -->
+<section class="risk-section">
+    <div class="container">
+        <div class="risk-card">
+            <div class="risk-header">
+                <h3><i class="fas fa-chart-pie"></i> 风险评估结果</h3>
+                <span class="risk-badge {{ data.risk_level }}">
+                    {{ data.risk_level }}风险
+                </span>
+            </div>
+            <div class="risk-content">
+                <div class="analysis-text">
+                    {{ data.analysis_result or '暂无详细分析结果' }}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 推荐检查项目 -->
+<section class="recommend-section">
+    <div class="container">
+        <div class="section-header">
+            <h2><i class="fas fa-clinic-medical"></i> 推荐检查项目</h2>
+            <p>基于您的健康数据，建议以下检查项目</p>
+        </div>
+        
+        <div class="recommend-grid">
+            {% for test in recommended_tests %}
+            <div class="recommend-card priority-{{ test.priority }}">
+                <div class="recommend-icon">
+                    <i class="fas fa-stethoscope"></i>
+                </div>
+                <div class="recommend-info">
+                    <h4>{{ test.name }}</h4>
+                    <p>{{ test.reason }}</p>
+                    {% if test.priority == 'urgent' %}
+                        <span class="priority-badge urgent">建议立即检查</span>
+                    {% elif test.priority == 'high' %}
+                        <span class="priority-badge high">优先推荐</span>
+                    {% else %}
+                        <span class="priority-badge medium">常规推荐</span>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- 健康建议 -->
+<section class="advice-section">
+    <div class="container">
+        <div class="advice-card">
+            <h3><i class="fas fa-lightbulb"></i> 健康建议</h3>
+            <div class="advice-grid">
+                <div class="advice-item">
+                    <i class="fas fa-apple-alt"></i>
+                    <div>
+                        <strong>均衡饮食</strong>
+                        <p>增加蔬菜水果摄入，减少高脂肪、高糖食物，保持膳食均衡</p>
+                    </div>
+                </div>
+                <div class="advice-item">
+                    <i class="fas fa-running"></i>
+                    <div>
+                        <strong>规律运动</strong>
+                        <p>每周至少150分钟中等强度运动，如快走、游泳、太极拳等</p>
+                    </div>
+                </div>
+                <div class="advice-item">
+                    <i class="fas fa-bed"></i>
+                    <div>
+                        <strong>充足睡眠</strong>
+                        <p>保持规律作息，每晚7-8小时优质睡眠</p>
+                    </div>
+                </div>
+                <div class="advice-item">
+                    <i class="fas fa-smoking-ban"></i>
+                    <div>
+                        <strong>戒烟限酒</strong>
+                        <p>戒烟可显著降低多种癌症风险，建议适量饮酒或戒酒</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 报告操作 -->
+<section class="action-section">
+    <div class="container">
+        <div class="action-buttons">
+            <button class="btn btn-primary" onclick="window.print()">
+                <i class="fas fa-print"></i> 打印报告
+            </button>
+            <button class="btn btn-success" onclick="downloadPDF()">
+                <i class="fas fa-download"></i> 下载PDF
+            </button>
+            <a href="{{ url_for('data_analysis') }}" class="btn btn-secondary">
+                <i class="fas fa-plus"></i> 新分析
+            </a>
+        </div>
+    </div>
+</section>
+
+<style>
+/* ========== 报告页面样式 ========== */
+
+.report-header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: white;
+    padding: 40px 0;
+}
+
+.report-header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.report-title-section h1 {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+}
+
+.report-id {
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+.report-date-section p {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    margin-bottom: 4px;
+}
+
+/* 评分卡片 */
+.score-section {
+    padding: 40px 0;
+    background: #ffffff;
+}
+
+.score-card {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 40px;
+    background: #f8fafc;
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.score-left {
+    text-align: center;
+}
+
+.score-circle {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 20px;
+}
+
+.score-circle svg {
+    width: 100%;
+    height: 100%;
+}
+
+.score-number {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.score-number span {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1a1a2e;
+}
+
+.score-number small {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.score-level {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-weight: 600;
+}
+
+.score-level.优秀 { background: #d4edda; color: #155724; }
+.score-level.良好 { background: #d1ecf1; color: #0c5460; }
+.score-level.需关注 { background: #fff3cd; color: #856404; }
+.score-level.高风险 { background: #f8d7da; color: #721c24; }
+
+.risk-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    margin: 4px;
+}
+
+.risk-tag.low {
+    background: #d4edda;
+    color: #155724;
+}
+
+/* 信息卡片 */
+.info-section {
+    padding: 40px 0;
+    background: #f8fafc;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.info-card {
+    background: white;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+.info-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.info-label {
+    color: #6c757d;
+}
+
+.info-value {
+    font-weight: 500;
+}
+
+.badge-success { background: #d4edda; color: #155724; padding: 2px 8px; border-radius: 20px; font-size: 0.75rem; margin-left: 8px; }
+.badge-warning { background: #fff3cd; color: #856404; padding: 2px 8px; border-radius: 20px; font-size: 0.75rem; margin-left: 8px; }
+.badge-danger { background: #f8d7da; color: #721c24; padding: 2px 8px; border-radius: 20px; font-size: 0.75rem; margin-left: 8px; }
+
+/* RNA分析区域 */
+.rna-section {
+    padding: 60px 0;
+    background: #ffffff;
+}
+
+.rna-card {
+    background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+    border-radius: 20px;
+    padding: 32px;
+    border: 1px solid #e2e8f0;
+}
+
+.rna-header {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.rna-icon {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, #4361ee10 0%, #7209b710 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rna-icon i {
+    font-size: 28px;
+    color: #4361ee;
+}
+
+.rna-title h3 {
+    font-size: 1.2rem;
+    margin-bottom: 4px;
+}
+
+.rna-title p {
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+.marker-item {
+    background: #f1f5f9;
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.marker-label {
+    display: block;
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin-bottom: 8px;
+}
+
+.marker-value {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1a1a2e;
+}
+
+.marker-interpretation h4 {
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+}
+
+.marker-interpretation p {
+    line-height: 1.6;
+    color: #4a5568;
+}
+
+.no-data {
+    text-align: center;
+    padding: 40px;
+}
+
+.no-data i {
+    font-size: 48px;
+    color: #cbd5e1;
+    margin-bottom: 16px;
+}
+
+/* 医学指标 */
+.medical-section {
+    padding: 60px 0;
+    background: #f8fafc;
+}
+
+.medical-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.medical-card {
+    background: white;
+    border-radius: 20px;
+    padding: 24px;
+}
+
+.medical-card h4 {
+    font-size: 1rem;
+    margin-bottom: 16px;
+    color: #1a1a2e;
+}
+
+.medical-value {
+    font-size: 1rem;
+    color: #4a5568;
+    margin-bottom: 12px;
+}
+
+.medical-note {
+    font-size: 0.75rem;
+    color: #6c757d;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* 风险卡片 */
+.risk-section {
+    padding: 40px 0;
+    background: #ffffff;
+}
+
+.risk-card {
+    background: #f8fafc;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.risk-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    background: #e2e8f0;
+}
+
+.risk-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.risk-badge {
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.risk-badge.低 { background: #d4edda; color: #155724; }
+.risk-badge.中 { background: #fff3cd; color: #856404; }
+.risk-badge.高 { background: #f8d7da; color: #721c24; }
+
+.risk-content {
+    padding: 24px;
+}
+
+.analysis-text {
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+/* 推荐检查 */
+.recommend-section {
+    padding: 60px 0;
+    background: #f8fafc;
+}
+
+.recommend-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.recommend-card {
+    display: flex;
+    gap: 16px;
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    transition: all 0.3s;
+    border-left: 4px solid;
+}
+
+.recommend-card.priority-urgent { border-left-color: #f72585; }
+.recommend-card.priority-high { border-left-color: #4361ee; }
+.recommend-card.priority-medium { border-left-color: #4cc9f0; }
+
+.recommend-icon i {
+    font-size: 24px;
+    color: #4361ee;
+}
+
+.recommend-info h4 {
+    font-size: 1rem;
+    margin-bottom: 6px;
+}
+
+.recommend-info p {
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin-bottom: 8px;
+}
+
+.priority-badge {
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 12px;
+}
+
+.priority-badge.urgent { background: #f8d7da; color: #721c24; }
+.priority-badge.high { background: #cfe2ff; color: #004085; }
+.priority-badge.medium { background: #d1ecf1; color: #0c5460; }
+
+/* 健康建议 */
+.advice-section {
+    padding: 60px 0;
+    background: #ffffff;
+}
+
+.advice-card {
+    background: linear-gradient(135deg, #4361ee 0%, #7209b7 100%);
+    border-radius: 24px;
+    padding: 40px;
+    color: white;
+}
+
+.advice-card h3 {
+    margin-bottom: 24px;
+    font-size: 1.3rem;
+}
+
+.advice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.advice-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.advice-item i {
+    font-size: 24px;
+    opacity: 0.9;
+}
+
+.advice-item strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.advice-item p {
+    font-size: 0.85rem;
+    opacity: 0.85;
+    margin: 0;
+}
+
+/* 操作按钮 */
+.action-section {
+    padding: 40px 0 80px;
+    background: #f8fafc;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .score-card {
+        grid-template-columns: 1fr;
+    }
+    
+    .info-grid,
+    .medical-grid,
+    .recommend-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .advice-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .report-header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .action-buttons .btn {
+        width: 200px;
+    }
+}
+
+@media print {
+    .navbar,
+    .hero-actions,
+    .action-section,
+    .footer {
+        display: none;
+    }
+    
+    .report-header {
+        background: none;
+        color: black;
+    }
+}
+</style>
+
+<script>
+function downloadPDF() {
+    window.print();
+}
+</script>
+{% endblock %}
